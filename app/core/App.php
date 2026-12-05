@@ -12,7 +12,7 @@ class App {
             if ($_SERVER['REQUEST_METHOD'] === 'GET') {
                 $query = $_GET;
                 unset($query['url']);
-                $target = '/lego_shop_php/admin/' . strtolower($m[1]) . (count($url) > 1 ? '/' . implode('/', array_slice($url, 1)) : '');
+                $target = '/admin/' . strtolower($m[1]) . (count($url) > 1 ? '/' . implode('/', array_slice($url, 1)) : '');
                 header('Location: ' . $target . ($query ? '?' . http_build_query($query) : ''), true, 301);
                 exit;
             }

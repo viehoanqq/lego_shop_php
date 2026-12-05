@@ -3,8 +3,8 @@ RewriteEngine On
 # Giữ lại header Authorization cho webhook thanh toán (SePay gửi "Authorization: Apikey ...")
 RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
-# Khai báo thư mục gốc ảo để .htaccess không bị lạc đường
-RewriteBase /lego_shop_php/
+# Ứng dụng được phục vụ từ document root
+RewriteBase /
 
 # ---------------------------------------------------------------------
 # BẢO MẬT: chặn truy cập trực tiếp file / thư mục không dành cho trình duyệt

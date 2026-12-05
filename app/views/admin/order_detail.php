@@ -11,7 +11,7 @@ $current_status = $order['status'];
             <strong style="font-size: 18px;">Đơn hàng #DH-<?= $order['id'] ?></strong>
             <span class="ui-badge <?= in_array($current_status, ['cancelled', 'returned']) ? 'muted' : ($current_status === 'pending' ? 'attn' : '') ?>"><?= $status_lbl ?></span>
         </div>
-        <a href="/lego_shop_php/admin/order" class="ui-btn">Quay lại</a>
+        <a href="/admin/order" class="ui-btn">Quay lại</a>
     </div>
 
     <?php if (isset($_GET['msg'])): ?><div class="ui-flash">Đã cập nhật.</div><?php endif; ?>
@@ -44,7 +44,7 @@ $current_status = $order['status'];
                         <tr>
                             <td>
                                 <div style="display: flex; align-items: center; gap: 10px;">
-                                    <img src="/lego_shop_php/public/assets/images/<?= htmlspecialchars($item['image_url'] ?? 'default-lego.jpg') ?>" width="40" height="40" style="object-fit: contain; border: 1px solid #e2e8f0; border-radius: 4px;" alt="">
+                                    <img src="/public/assets/images/<?= htmlspecialchars($item['image_url'] ?? 'default-lego.jpg') ?>" width="40" height="40" style="object-fit: contain; border: 1px solid #e2e8f0; border-radius: 4px;" alt="">
                                     <?= htmlspecialchars($item['name']) ?>
                                 </div>
                             </td>
@@ -79,7 +79,7 @@ $current_status = $order['status'];
                     </div>
 
                     <?php if (!$pay_done && $current_status !== 'cancelled'): ?>
-                        <form action="/lego_shop_php/admin/order/update_payment/<?= $order['id'] ?>" method="POST"
+                        <form action="/admin/order/update_payment/<?= $order['id'] ?>" method="POST"
                               data-confirm="Xác nhận đã nhận <?= $fmt($order['total_amount']) ?>?">
                             <input type="hidden" name="payment_status" value="paid">
                             <div class="ui-field"><input type="text" name="payment_note" class="ui-input" placeholder="Ghi chú (mã giao dịch)"></div>
@@ -107,7 +107,7 @@ $current_status = $order['status'];
             ?>
                 <div class="ui-card">
                     <h3 class="ui-card-title">Hoàn tiền
-                        <a href="/lego_shop_php/admin/refund/detail/<?= $refund['id'] ?>" class="ui-link">#RF-<?= $refund['id'] ?></a>
+                        <a href="/admin/refund/detail/<?= $refund['id'] ?>" class="ui-link">#RF-<?= $refund['id'] ?></a>
                     </h3>
                     <dl class="ui-dl" style="grid-template-columns: 80px 1fr;">
                         <dt>Loại</dt><dd><?= $refund['type'] === 'return' ? 'Trả hàng' : 'Hủy đơn đã thanh toán' ?></dd>
@@ -121,7 +121,7 @@ $current_status = $order['status'];
                 <div class="ui-card ui-card-emphasis">
                     <h3 class="ui-card-title"><i class="fa-solid fa-arrows-rotate"></i> Cập nhật đơn hàng</h3>
                     <div class="status-now">Trạng thái hiện tại <span class="ui-badge <?= $current_status === 'pending' ? 'attn' : '' ?>"><?= $status_lbl ?></span></div>
-                    <form action="/lego_shop_php/admin/order/update_status/<?= $order['id'] ?>" method="POST" id="statusUpdateForm">
+                    <form action="/admin/order/update_status/<?= $order['id'] ?>" method="POST" id="statusUpdateForm">
                         <div class="ui-field">
                             <label class="ui-label">Chuyển sang</label>
                             <select name="status" id="order_status_select" class="ui-input">

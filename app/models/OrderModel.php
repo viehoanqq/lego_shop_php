@@ -111,13 +111,13 @@ class OrderModel extends Database {
     public function getOrderItems($order_id) {
         $db = $this->getConnection();
         
-        // SỬ DỤNG LEFT JOIN + GROUP BY ĐỂ ÉP SQL CHỈ TRẢ VỀ 1 DÒNG DUY NHẤT CHO MỖI SẢN PHẨM
-        $sql = "SELECT oi.*, p.name, MAX(pi.image_url) as image_url 
+        $sql = "SELECT oi.*, p.name,
+                       (SELECT MAX(pi.image_url)
+                        FROM product_images pi
+                        WHERE pi.product_id = p.id AND pi.is_main = 1) as image_url
                 FROM order_details oi 
-                JOIN products p ON oi.product_id = p.id 
-                LEFT JOIN product_images pi ON p.id = pi.product_id AND pi.is_main = 1
-                WHERE oi.order_id = ?
-                GROUP BY oi.product_id, oi.quantity, oi.price, p.name";
+                JOIN products p ON oi.product_id = p.id
+                WHERE oi.order_id = ?";
                 
         $stmt = $db->prepare($sql);
         $stmt->bind_param("i", $order_id);

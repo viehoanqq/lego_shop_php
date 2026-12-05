@@ -8,7 +8,7 @@ class AdminRefundController extends Controller {
     public function __construct() {
         if (session_status() === PHP_SESSION_NONE) session_start();
         if (!isset($_SESSION['admin_id'])) {
-            header("Location: /lego_shop_php/admin/login"); exit;
+            header("Location: /admin/login"); exit;
         }
         $this->refundModel = $this->model('RefundModel');
     }
@@ -34,7 +34,7 @@ class AdminRefundController extends Controller {
 
     public function detail($id = 0) {
         $refund = $this->refundModel->getDetail((int)$id);
-        if (!$refund) { header('Location: /lego_shop_php/admin/refund'); exit; }
+        if (!$refund) { header('Location: /admin/refund'); exit; }
 
         $orderModel = $this->model('OrderModel');
         $this->view('admin/refund_detail', [
@@ -51,12 +51,12 @@ class AdminRefundController extends Controller {
     private function back($id, $msg = null, $error = null) {
         if ($msg) set_flash_message('msg', $msg);
         if ($error) set_flash_message('error', $error);
-        header('Location: /lego_shop_php/admin/refund/detail/' . (int)$id); exit;
+        header('Location: /admin/refund/detail/' . (int)$id); exit;
     }
 
     private function loadForAction($id) {
         $refund = ($_SERVER['REQUEST_METHOD'] === 'POST') ? $this->refundModel->getDetail((int)$id) : null;
-        if (!$refund) { header('Location: /lego_shop_php/admin/refund'); exit; }
+        if (!$refund) { header('Location: /admin/refund'); exit; }
         return $refund;
     }
 

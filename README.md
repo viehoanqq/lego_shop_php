@@ -48,7 +48,7 @@ Không cần Composer hay Node.js.
 
 ## 2. Cài đặt và chạy
 
-> **Quan trọng:** đường dẫn `/lego_shop_php/` được dùng cố định trong code (`.htaccess`, link, form). Thư mục dự án **phải tên là `lego_shop_php`** và mở được tại `http://localhost/lego_shop_php/`.
+> **Quan trọng:** ứng dụng dùng URL tính từ gốc domain (`/home`, `/admin/login`). Web server phải đặt thư mục dự án làm **document root**; không chạy ứng dụng dưới `/lego_shop_php/`.
 
 ### Bước 1 – Lấy mã nguồn
 
@@ -64,6 +64,19 @@ git clone <url-repo> lego_shop_php
 ```bat
 mklink /D "C:\xampp\htdocs\lego_shop_php" "E:\duong-dan\toi\lego_shop_php"
 ```
+
+Với XAMPP, tạo VirtualHost để thư mục dự án là document root. Thêm vào `C:\xampp\apache\conf\extra\httpd-vhosts.conf`:
+```apache
+<VirtualHost *:80>
+    ServerName lego.local
+    DocumentRoot "C:/xampp/htdocs/lego_shop_php"
+    <Directory "C:/xampp/htdocs/lego_shop_php">
+        AllowOverride All
+        Require all granted
+    </Directory>
+</VirtualHost>
+```
+Thêm `127.0.0.1 lego.local` vào file `C:\Windows\System32\drivers\etc\hosts`, rồi khởi động lại Apache.
 
 ### Bước 2 – Bật XAMPP
 
@@ -84,7 +97,7 @@ C:\xampp\mysql\bin\mysql.exe -u root -e "CREATE DATABASE lego_shop CHARACTER SET
 C:\xampp\mysql\bin\mysql.exe -u root lego_shop < lego_shop.sql
 ```
 
-> **Đã có database `lego_shop` từ phiên bản cũ** thì không import lại. Chạy lần lượt các file trong `database/migrations/` (theo thứ tự tên file) để cập nhật cấu trúc.
+> **Đã có database `lego_shop` từ phiên bản cũ** thì không import lại `lego_shop.sql`. Sao lưu database trước, sau đó chạy `lego_shop_update.sql` đúng một lần để cập nhật cấu trúc. Không chạy file update trên database đã có đủ bảng voucher, thanh toán và hoàn tiền.
 
 ### Bước 4 – Tạo file `.env`
 
@@ -103,8 +116,8 @@ Mở `.env`, điền:
 
 ### Bước 5 – Mở website
 
-- **Trang khách:** http://localhost/lego_shop_php/
-- **Trang quản trị:** http://localhost/lego_shop_php/admin/login
+- **Trang khách:** http://lego.local/
+- **Trang quản trị:** http://lego.local/admin/login
 
 Mở được trang chủ và thấy danh sách sản phẩm là đã cài xong.
 
@@ -116,7 +129,7 @@ Mở được trang chủ và thấy danh sách sản phẩm là đã cài xong.
 
 **Tài khoản khách:** tự đăng ký tại `/account/register`. Các tài khoản khách có sẵn trong dữ liệu mẫu không công bố mật khẩu.
 
-| Trang | Đường dẫn (sau `http://localhost/lego_shop_php`) |
+| Trang | Đường dẫn (sau `http://lego.local`) |
 |---|---|
 | Trang chủ / Sản phẩm | `/home`, `/product`, `/product/detail/<id>` |
 | Giỏ hàng / Thanh toán | `/cart`, `/checkout` |
@@ -173,7 +186,7 @@ C:\xampp\php\php.exe tests\run_tests.php --keep   :: giữ lại DB test để x
 ```
 
 - **Không ảnh hưởng dữ liệu thật:** test chạy trên database riêng `lego_shop_test`, tạo mới từ `lego_shop.sql` mỗi lần.
-- **Cần bật MySQL.** Nhóm "HTTP smoke test" cần thêm Apache; Apache tắt thì nhóm này được bỏ qua.
+- **Cần bật MySQL.** Nhóm "HTTP smoke test" mặc định gọi `http://lego.local` và cần bật Apache; Apache tắt thì nhóm này được bỏ qua. Đặt `TEST_HTTP_BASE_URL` nếu dùng host khác.
 - **Khi đổi cấu trúc database**, nhớ xuất lại `lego_shop.sql` để test dùng đúng cấu trúc mới.
 
 ---
@@ -214,10 +227,10 @@ lego_shop_php/
 
 | Hiện tượng | Cách xử lý |
 |---|---|
-| Mọi trang trừ trang chủ đều **404 Not Found** | Kiểm tra thư mục tên đúng `lego_shop_php`. Trong `C:\xampp\apache\conf\httpd.conf`, dòng `LoadModule rewrite_module` không bị comment, và thư mục `htdocs` có `AllowOverride All`. Restart Apache |
+| Mọi trang trừ trang chủ đều **404 Not Found** | Kiểm tra VirtualHost có `DocumentRoot` trỏ tới thư mục dự án, `mod_rewrite` được bật và thư mục có `AllowOverride All`. Restart Apache |
 | **"Hệ thống đang bảo trì"** hoặc **"Lỗi kết nối CSDL"** | MySQL chưa Start, hoặc thông tin `DB_*` trong `.env` sai, hoặc chưa tạo/import database `lego_shop` |
 | Chữ tiếng Việt bị lỗi font trong dữ liệu | Database phải dùng `utf8mb4_general_ci`. Xoá database, tạo lại đúng collation rồi import lại |
-| Không hiện icon | Kiểm tra mở được `http://localhost/lego_shop_php/public/assets/vendor/fontawesome/css/all.min.css`. Tải lại trang bằng Ctrl+F5 |
+| Không hiện icon | Kiểm tra mở được `http://lego.local/public/assets/vendor/fontawesome/css/all.min.css`. Tải lại trang bằng Ctrl+F5 |
 | Bị đăng xuất liên tục | Tăng `SESSION_IDLE_MINUTES` trong `.env` |
 | Upload ảnh báo lỗi | Chỉ nhận JPG/PNG/WEBP/GIF, tối đa 2MB (ảnh minh chứng hoàn tiền: 5MB) |
 | Webhook trả **401** | API key gửi lên khác `PAYMENT_WEBHOOK_KEY` trong `.env` |
@@ -234,7 +247,8 @@ lego_shop_php/
 - [ ] Đổi mật khẩu tài khoản `admin`.
 - [ ] **Tắt** "Chế độ giả lập thanh toán" trong Admin → Cài đặt hệ thống.
 - [ ] Nhập đúng tài khoản ngân hàng nhận tiền và quét thử QR mẫu trong trang Cài đặt.
-- [ ] Dự án phải chạy tại đường dẫn `/lego_shop_php/` trên domain (xem lưu ý ở Bước 1).
+- [ ] Đặt thư mục dự án làm document root của domain; URL ứng dụng bắt đầu trực tiếp từ `/`.
+- [ ] Với Nginx, cấu hình FastCGI và rewrite tương đương; Nginx không đọc `.htaccess`.
 
 ---
 

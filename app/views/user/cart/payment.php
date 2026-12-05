@@ -2,7 +2,7 @@
 $fmt = function ($n) { return number_format($n, 0, ',', '.') . 'đ'; };
 $remaining = max(0, $expire_at - time());
 ?>
-<link rel="stylesheet" href="/lego_shop_php/public/assets/css/cart.css?v=<?= time() ?>">
+<link rel="stylesheet" href="/public/assets/css/cart.css?v=<?= time() ?>">
 <style>
     .qr-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 900px; margin: 0 auto; }
     .qr-card { background: #fff; border-radius: 10px; padding: 26px; border: 1px solid #eee; }
@@ -73,8 +73,8 @@ $remaining = max(0, $expire_at - time());
                     <?php if ($sandbox): ?>
                         <button type="button" id="btnSandbox" onclick="simulatePayment()">Giả lập thanh toán</button>
                     <?php endif; ?>
-                    <a href="/lego_shop_php/checkout/view_order?order_id=<?= (int)$order['id'] ?>">Xem đơn hàng</a>
-                    <a href="/lego_shop_php/profile/orders" class="primary">Thanh toán sau</a>
+                    <a href="/checkout/view_order?order_id=<?= (int)$order['id'] ?>">Xem đơn hàng</a>
+                    <a href="/profile/orders" class="primary">Thanh toán sau</a>
                 </div>
             </div>
         </div>
@@ -101,7 +101,7 @@ $remaining = max(0, $expire_at - time());
 
     function showPaid() {
         finish('Thanh toán thành công');
-        setTimeout(() => location.href = '/lego_shop_php/checkout/success?order_id=' + orderId, 1200);
+        setTimeout(() => location.href = '/checkout/success?order_id=' + orderId, 1200);
     }
 
     function tick() {
@@ -118,7 +118,7 @@ $remaining = max(0, $expire_at - time());
     // Hỏi trạng thái thanh toán mỗi 4 giây (webhook ngân hàng cập nhật DB)
     function checkStatus() {
         if (finished) return;
-        fetch('/lego_shop_php/payment/status?order_id=' + orderId)
+        fetch('/payment/status?order_id=' + orderId)
             .then(res => res.json())
             .then(data => {
                 if (!data.success) return;
@@ -132,7 +132,7 @@ $remaining = max(0, $expire_at - time());
     window.simulatePayment = function () {
         const btn = document.getElementById('btnSandbox');
         btn.disabled = true;
-        fetch('/lego_shop_php/payment/simulate', {
+        fetch('/payment/simulate', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ order_id: orderId })

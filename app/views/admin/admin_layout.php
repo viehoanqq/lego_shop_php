@@ -4,20 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= $title ?? 'Quản lý LEGO Store' ?></title>
-    <link rel="stylesheet" href="/lego_shop_php/public/assets/vendor/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="/public/assets/vendor/fontawesome/css/all.min.css" />
         <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/lego_shop_php/public/assets/css/admin_global.css">
-    <link rel="stylesheet" href="/lego_shop_php/public/assets/css/admin.css">
-    <link rel="stylesheet" href="/lego_shop_php/public/assets/css/admin_dashboard.css">
-    <link rel="stylesheet" href="/lego_shop_php/public/assets/css/admin_profile.css">
-    <link rel="stylesheet" href="/lego_shop_php/public/assets/css/admin_ui.css">
-    <script src="/lego_shop_php/public/assets/js/ui-dialog.js"></script>
+    <link rel="stylesheet" href="/public/assets/css/admin_global.css">
+    <link rel="stylesheet" href="/public/assets/css/admin.css">
+    <link rel="stylesheet" href="/public/assets/css/admin_dashboard.css">
+    <link rel="stylesheet" href="/public/assets/css/admin_profile.css">
+    <link rel="stylesheet" href="/public/assets/css/admin_ui.css">
+    <script src="/public/assets/js/ui-dialog.js"></script>
     <?php $flash_dialog = function_exists('get_flash_message') ? get_flash_message('dialog') : null; if ($flash_dialog): ?>
     <script>document.addEventListener('DOMContentLoaded', () => uiAlert(<?= json_encode($flash_dialog) ?>));</script>
     <?php endif; ?>
-    <script src="/lego_shop_php/public/assets/js/admin.js" defer></script>
+    <script src="/public/assets/js/admin.js" defer></script>
 </head>
 <body>
     <?php require_once __DIR__ . '/../components/admin_sidebar.php'; ?>

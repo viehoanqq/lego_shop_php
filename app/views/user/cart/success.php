@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="/lego_shop_php/public/assets/css/checkout.css?v=<?= time() ?>">
+<link rel="stylesheet" href="/public/assets/css/checkout.css?v=<?= time() ?>">
 
 <style>
     /* CSS dành riêng cho trang thông báo thành công */
@@ -139,7 +139,7 @@
                         <?php if ($order['payment_method'] === 'vietqr' && $order['payment_status'] === 'paid'): ?>
                             Đã thanh toán qua VietQR
                         <?php elseif ($order['payment_method'] === 'vietqr'): ?>
-                            Chưa thanh toán - <a href="/lego_shop_php/checkout/payment?order_id=<?= (int)$order['id'] ?>" style="color:#a4161a; font-weight:700;">Thanh toán ngay</a>
+                            Chưa thanh toán - <a href="/checkout/payment?order_id=<?= (int)$order['id'] ?>" style="color:#a4161a; font-weight:700;">Thanh toán ngay</a>
                         <?php else: ?>
                             Thanh toán khi nhận hàng (COD)
                         <?php endif; ?>
@@ -149,10 +149,10 @@
                 <p class="success-desc">Cảm ơn bạn đã mua sắm tại <strong>LEGO WORLD STORE</strong>.</p>
 
                 <div class="action-buttons">
-                    <a href="/lego_shop_php/home" class="btn-outline-red">
+                    <a href="/home" class="btn-outline-red">
                         <i class="fa-solid fa-house"></i> Về trang chủ
                     </a>
-                    <a href="/lego_shop_php/checkout/view_order?order_id=<?= $order_id ?>" class="btn-solid-red">Xem lại đơn hàng </a>
+                    <a href="/checkout/view_order?order_id=<?= $order_id ?>" class="btn-solid-red">Xem lại đơn hàng </a>
                 </div>
             </div>
         </div>

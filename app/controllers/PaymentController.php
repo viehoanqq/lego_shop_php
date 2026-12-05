@@ -11,12 +11,12 @@ class PaymentController extends Controller {
     }
 
     public function index() {
-        header("Location: /lego_shop_php/home");
+        header("Location: /home");
         exit;
     }
 
     // =========================================================================
-    // WEBHOOK NGÂN HÀNG: /lego_shop_php/payment/webhook
+    // WEBHOOK NGÂN HÀNG: /payment/webhook
     // Hỗ trợ SePay (header "Authorization: Apikey <key>") và Casso (header "Secure-Token: <key>")
     // Có thể truyền ?key=<key> nếu dịch vụ không gửi được header
     // =========================================================================

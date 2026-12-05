@@ -27,7 +27,7 @@ $qs = function ($over) use ($filters) { return '?' . http_build_query(array_merg
         </a>
     </div>
 
-    <form action="/lego_shop_php/admin/payment" method="GET" class="ui-filter">
+    <form action="/admin/payment" method="GET" class="ui-filter">
         <div class="group wide">
             <label><i class="fa-solid fa-magnifying-glass"></i> Tìm kiếm</label>
             <input type="text" name="keyword" class="control" placeholder="Mã đơn, nội dung CK, mã giao dịch" value="<?= htmlspecialchars($filters['keyword']) ?>">
@@ -44,7 +44,7 @@ $qs = function ($over) use ($filters) { return '?' . http_build_query(array_merg
         </div>
         <div class="actions">
             <button type="submit" class="btn-filter"><i class="fa-solid fa-filter"></i> Lọc</button>
-            <a href="/lego_shop_php/admin/payment" class="btn-reset" title="Xóa bộ lọc"><i class="fa-solid fa-rotate-right"></i></a>
+            <a href="/admin/payment" class="btn-reset" title="Xóa bộ lọc"><i class="fa-solid fa-rotate-right"></i></a>
         </div>
     </form>
 
@@ -65,7 +65,7 @@ $qs = function ($over) use ($filters) { return '?' . http_build_query(array_merg
                     <td class="ui-right"><strong><?= $fmt($t['amount']) ?></strong></td>
                     <td>
                         <?php if ($t['order_id']): ?>
-                            <a href="/lego_shop_php/admin/order/detail/<?= $t['order_id'] ?>" class="ui-link">#DH-<?= $t['order_id'] ?></a>
+                            <a href="/admin/order/detail/<?= $t['order_id'] ?>" class="ui-link">#DH-<?= $t['order_id'] ?></a>
                             <div class="ui-muted ui-small"><?= $fmt($t['order_total']) ?></div>
                         <?php endif; ?>
                     </td>

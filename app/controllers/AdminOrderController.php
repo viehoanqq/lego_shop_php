@@ -10,7 +10,7 @@ class AdminOrderController extends Controller {
     public function __construct() {
         if (session_status() === PHP_SESSION_NONE) { session_start(); }
         if (!isset($_SESSION['admin_id'])) { 
-            header("Location: /lego_shop_php/admin/login"); 
+            header("Location: /admin/login");
             exit; 
         }
     }
@@ -50,7 +50,7 @@ class AdminOrderController extends Controller {
         $order = $orderModel->getOrderById($id);
         
         if (!$order) {
-            header("Location: /lego_shop_php/admin/order?error=notfound");
+            header("Location: /admin/order?error=notfound");
             exit;
         }
 
@@ -88,7 +88,7 @@ class AdminOrderController extends Controller {
             $order = $orderModel->getOrderById($id);
             
             if (!$order) {
-                header("Location: /lego_shop_php/admin/order?error=notfound");
+                header("Location: /admin/order?error=notfound");
                 exit;
             }
 
@@ -110,14 +110,14 @@ class AdminOrderController extends Controller {
             // Nếu đơn đã hoàn tất/hủy hoặc chọn trạng thái linh tinh -> Đuổi về
             if (!$is_valid || $current_status === 'delivered' || $current_status === 'cancelled') {
                 set_flash_message('order_error', 'Cập nhật trạng thái không hợp lệ theo quy trình!');
-                header("Location: /lego_shop_php/admin/order/detail/$id");
+                header("Location: /admin/order/detail/$id");
                 exit;
             }
 
             // Đơn chuyển khoản / VietQR phải nhận được tiền rồi mới được giao thành công
             if ($new_status === 'delivered' && in_array($order['payment_method'], ['transfer', 'vietqr']) && $order['payment_status'] !== 'paid') {
                 set_flash_message('order_error', 'Đơn chưa được thanh toán.');
-                header("Location: /lego_shop_php/admin/order/detail/$id"); exit;
+                header("Location: /admin/order/detail/$id"); exit;
             }
 
             // --- HỦY ĐƠN: hoàn lượt voucher + tạo yêu cầu hoàn tiền nếu khách đã thanh toán ---
@@ -148,19 +148,19 @@ class AdminOrderController extends Controller {
                     $orderModel->updateOrderStatusAdmin($id, $new_status, $note);
                     
                     $db->commit();
-                    header("Location: /lego_shop_php/admin/order/detail/$id?msg=status_success");
+                    header("Location: /admin/order/detail/$id?msg=status_success");
                 } catch (Exception $e) {
                     $db->rollback();
-                    header("Location: /lego_shop_php/admin/order/detail/$id?error=stock_error");
+                    header("Location: /admin/order/detail/$id?error=stock_error");
                 }
                 exit;
             }   
             // --- KẾT THÚC LOGIC TRỪ KHO ---
 
             if ($orderModel->updateOrderStatusAdmin($id, $new_status, $note)) {
-                header("Location: /lego_shop_php/admin/order/detail/$id?msg=status_success");
+                header("Location: /admin/order/detail/$id?msg=status_success");
             } else {
-                header("Location: /lego_shop_php/admin/order/detail/$id?error=1");
+                header("Location: /admin/order/detail/$id?error=1");
             }
             exit;
         }
@@ -181,7 +181,7 @@ class AdminOrderController extends Controller {
             $error = RefundModel::validateBankInfo($bank_name, $bank_no, $bank_holder);
             if ($error) {
                 set_flash_message('order_error', $error);
-                header("Location: /lego_shop_php/admin/order/detail/$id"); exit;
+                header("Location: /admin/order/detail/$id"); exit;
             }
         }
 
@@ -215,9 +215,9 @@ class AdminOrderController extends Controller {
         } catch (Exception $e) {
             $db->rollback();
             set_flash_message('order_error', $e instanceof RuntimeException ? $e->getMessage() : 'Lỗi hệ thống khi hủy đơn!');
-            header("Location: /lego_shop_php/admin/order/detail/$id"); exit;
+            header("Location: /admin/order/detail/$id"); exit;
         }
-        header("Location: /lego_shop_php/admin/order/detail/$id?msg=status_success");
+        header("Location: /admin/order/detail/$id?msg=status_success");
     }
 
     // Xử lý Cập nhật trạng thái Thanh toán (admin xác nhận đã nhận tiền chuyển khoản / VietQR)
@@ -228,7 +228,7 @@ class AdminOrderController extends Controller {
             $order = $orderModel->getOrderById($id);
 
             if ($payment_status !== 'paid' || !$order) {
-                header("Location: /lego_shop_php/admin/order/detail/$id"); exit;
+                header("Location: /admin/order/detail/$id"); exit;
             }
 
             // Ghi qua PaymentModel để có log giao dịch + lịch sử đơn
@@ -238,11 +238,11 @@ class AdminOrderController extends Controller {
             $result = $paymentModel->confirmPayment((int)$id, (int)$order['total_amount'], 'manual', $ref, $note, '');
 
             if ($result === 'paid') {
-                header("Location: /lego_shop_php/admin/order/detail/$id?msg=payment_success");
+                header("Location: /admin/order/detail/$id?msg=payment_success");
             } else {
                 $msgs = ['already_paid' => 'Đơn đã được xác nhận thanh toán trước đó!', 'order_cancelled' => 'Đơn đã hủy, không thể xác nhận thanh toán!'];
                 set_flash_message('order_error', $msgs[$result] ?? 'Không thể xác nhận thanh toán!');
-                header("Location: /lego_shop_php/admin/order/detail/$id");
+                header("Location: /admin/order/detail/$id");
             }
             exit;
         }

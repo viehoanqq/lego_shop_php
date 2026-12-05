@@ -7,7 +7,7 @@ class AdminProductController extends Controller {
     public function __construct() {
         if (session_status() === PHP_SESSION_NONE) { session_start(); }
         if (!isset($_SESSION['admin_id'])) { 
-            header("Location: /lego_shop_php/admin/login"); 
+            header("Location: /admin/login");
             exit; 
         }
         $this->productModel = $this->model('ProductModel');
@@ -74,7 +74,7 @@ class AdminProductController extends Controller {
     // 1. Lấy thông tin sản phẩm chính
     $product = $this->productModel->getProductById($id);
     if (!$product) {
-        header('Location: /lego_shop_php/admin/product');
+        header('Location: /admin/product');
         exit();
     }
 
@@ -103,7 +103,7 @@ class AdminProductController extends Controller {
         // 1. Kiểm tra sản phẩm có tồn tại không
         if (!$product) {
             set_flash_message('error', 'db');
-            header('Location: /lego_shop_php/admin/product');
+            header('Location: /admin/product');
             exit();
         }
 
@@ -120,7 +120,7 @@ class AdminProductController extends Controller {
             }
         }
 
-        header('Location: /lego_shop_php/admin/product');
+        header('Location: /admin/product');
         exit();
     }
 
@@ -144,7 +144,7 @@ class AdminProductController extends Controller {
     //         set_flash_message('error', 'db');
     //     }
 
-    //     header('Location: /lego_shop_php/admin/product');
+    //     header('Location: /admin/product');
     //     exit();
     // }
 
@@ -155,7 +155,7 @@ class AdminProductController extends Controller {
         
     //     if (!$product) {
     //         set_flash_message('error', 'notfound');
-    //         header("Location: /lego_shop_php/admin/product");
+    //         header("Location: /admin/product");
     //         exit();
     //     }
 
@@ -171,7 +171,7 @@ class AdminProductController extends Controller {
     //         set_flash_message('error', 'db');
     //     }
         
-    //     header("Location: /lego_shop_php/admin/product");
+    //     header("Location: /admin/product");
     //     exit();
     // }
 
@@ -179,7 +179,7 @@ class AdminProductController extends Controller {
         $product = $this->productModel->getProductById($id);
         if (!$product) {
             set_flash_message('error', 'notfound');
-            header("Location: /lego_shop_php/admin/product");
+            header("Location: /admin/product");
             exit();
         }
 
@@ -197,7 +197,7 @@ class AdminProductController extends Controller {
             set_flash_message('error', 'db');
         }
 
-        header("Location: /lego_shop_php/admin/product");
+        header("Location: /admin/product");
         exit();
     }
 
@@ -232,15 +232,15 @@ class AdminProductController extends Controller {
 
             if ($data['name'] === '' || $data['sku'] === '') {
                 set_flash_message('error', 'empty');
-                header('Location: /lego_shop_php/admin/product/add'); exit();
+                header('Location: /admin/product/add'); exit();
             }
             if ($this->productModel->isNameExists($data['name'])) {
                 set_flash_message('error', 'name_exists');
-                header('Location: /lego_shop_php/admin/product/add'); exit();
+                header('Location: /admin/product/add'); exit();
             }
             if ($this->productModel->isSkuExists($data['sku'])) {
                 set_flash_message('error', 'sku_exists');
-                header('Location: /lego_shop_php/admin/product/add'); exit();
+                header('Location: /admin/product/add'); exit();
             }
 
             // Hứng ID vừa tạo
@@ -256,10 +256,10 @@ class AdminProductController extends Controller {
                 }
 
                 set_flash_message('msg', 'success');
-                header('Location: /lego_shop_php/admin/product');
+                header('Location: /admin/product');
             } else {
                 set_flash_message('error', 'db');
-                header('Location: /lego_shop_php/admin/product/add');
+                header('Location: /admin/product/add');
             }
             exit();
         }
@@ -297,17 +297,17 @@ class AdminProductController extends Controller {
                 empty($_POST['length']) || empty($_POST['width']) || empty($_POST['height'])) {
                 
                 set_flash_message('error', 'empty');
-                header('Location: /lego_shop_php/admin/product/edit/'.$id); 
+                header('Location: /admin/product/edit/'.$id);
                 exit();
             }
 
             if ($this->productModel->isNameExists($data['name'], $id)) {
                 set_flash_message('error', 'name_exists');
-                header('Location: /lego_shop_php/admin/product/edit/'.$id); exit();
+                header('Location: /admin/product/edit/'.$id); exit();
             }
             if ($this->productModel->isSkuExists($data['sku'], $id)) {
                 set_flash_message('error', 'sku_exists');
-                header('Location: /lego_shop_php/admin/product/edit/'.$id); exit();
+                header('Location: /admin/product/edit/'.$id); exit();
             }
 
             if ($this->productModel->updateProduct($id, $data)) {
@@ -321,10 +321,10 @@ class AdminProductController extends Controller {
                 }
 
                 set_flash_message('msg', 'updated');
-                header('Location: /lego_shop_php/admin/product');
+                header('Location: /admin/product');
             } else {
                 set_flash_message('error', 'db');
-                header('Location: /lego_shop_php/admin/product/edit/'.$id);
+                header('Location: /admin/product/edit/'.$id);
             }
             exit();
         }
@@ -337,7 +337,7 @@ class AdminProductController extends Controller {
     //     if (!$productModel->canDeleteProduct($id)) {
     //         // Gửi mã 'has_history' để View hiển thị đúng câu thông báo
     //         set_flash_message('error', 'has_history'); 
-    //         header("Location: /lego_shop_php/admin/product");
+    //         header("Location: /admin/product");
     //         exit();
     //     }
 
@@ -349,7 +349,7 @@ class AdminProductController extends Controller {
     //         set_flash_message('error', 'db');
     //     }
 
-    //     header("Location: /lego_shop_php/admin/product");
+    //     header("Location: /admin/product");
     //     exit();
     // }
 
@@ -375,7 +375,7 @@ class AdminProductController extends Controller {
             }
         }
 
-        header("Location: /lego_shop_php/admin/product");
+        header("Location: /admin/product");
         exit();
     }
     private function uploadGalleryFiles($files) {
@@ -408,7 +408,7 @@ class AdminProductController extends Controller {
         } else {
             set_flash_message('error', 'db');
         }
-        header("Location: /lego_shop_php/admin/product");
+        header("Location: /admin/product");
         exit();
     }
 
@@ -422,7 +422,7 @@ class AdminProductController extends Controller {
         $product = $this->productModel->getProductFullDetail($id);
         if (!$product) {
             set_flash_message('error', 'notfound');
-            header('Location: /lego_shop_php/admin/product');
+            header('Location: /admin/product');
             exit();
         }
         
@@ -451,7 +451,7 @@ class AdminProductController extends Controller {
             } else {
                 set_flash_message('error', 'db');
             }
-            header("Location: /lego_shop_php/admin/product/detail/" . $id);
+            header("Location: /admin/product/detail/" . $id);
             exit();
         }
     }

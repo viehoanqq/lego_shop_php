@@ -35,7 +35,7 @@ $session_error = get_flash_message('error');
         <?php endforeach; ?>
     </div>
 
-    <form action="/lego_shop_php/admin/voucher" method="GET" class="ui-filter">
+    <form action="/admin/voucher" method="GET" class="ui-filter">
         <div class="group wide">
             <label><i class="fa-solid fa-magnifying-glass"></i> Tìm kiếm</label>
             <input type="text" name="keyword" class="control" placeholder="Mã hoặc mô tả" value="<?= htmlspecialchars($filters['keyword']) ?>">
@@ -51,8 +51,8 @@ $session_error = get_flash_message('error');
         </div>
         <div class="actions">
             <button type="submit" class="btn-filter"><i class="fa-solid fa-filter"></i> Lọc</button>
-            <a href="/lego_shop_php/admin/voucher" class="btn-reset" title="Xóa bộ lọc"><i class="fa-solid fa-rotate-right"></i></a>
-            <a href="/lego_shop_php/admin/voucher/add" class="btn-filter"><i class="fa-solid fa-plus"></i> Tạo mã</a>
+            <a href="/admin/voucher" class="btn-reset" title="Xóa bộ lọc"><i class="fa-solid fa-rotate-right"></i></a>
+            <a href="/admin/voucher/add" class="btn-filter"><i class="fa-solid fa-plus"></i> Tạo mã</a>
         </div>
     </form>
 
@@ -89,10 +89,10 @@ $session_error = get_flash_message('error');
                     <td><?= (int)$v['used_count'] ?><?= $v['usage_limit'] ? ' / ' . (int)$v['usage_limit'] : '' ?></td>
                     <td><span class="ui-badge <?= $cls ?>"><?= $lbl ?></span></td>
                     <td class="ui-actions ui-nowrap ui-right">
-                        <a href="/lego_shop_php/admin/voucher/edit/<?= $v['id'] ?>">Sửa</a>
-                        <a href="/lego_shop_php/admin/voucher/toggle/<?= $v['id'] ?>"
+                        <a href="/admin/voucher/edit/<?= $v['id'] ?>">Sửa</a>
+                        <a href="/admin/voucher/toggle/<?= $v['id'] ?>"
                            data-confirm="<?= $v['status'] === 'active' ? 'Ngừng áp dụng' : 'Kích hoạt lại' ?> mã này?"><?= $v['status'] === 'active' ? 'Ngừng' : 'Bật' ?></a>
-                        <a href="/lego_shop_php/admin/voucher/delete/<?= $v['id'] ?>" class="danger"
+                        <a href="/admin/voucher/delete/<?= $v['id'] ?>" class="danger"
                            data-confirm="Xóa mã này?">Xóa</a>
                     </td>
                 </tr>
@@ -121,7 +121,7 @@ $session_error = get_flash_message('error');
     <div class="ui-card">
         <h3 class="ui-card-title"><?= $is_edit ? 'Sửa mã ' . htmlspecialchars($voucher['code']) : 'Tạo mã giảm giá' ?></h3>
 
-        <form action="/lego_shop_php/admin/voucher/<?= $is_edit ? 'update/' . $voucher['id'] : 'store' ?>" method="POST">
+        <form action="/admin/voucher/<?= $is_edit ? 'update/' . $voucher['id'] : 'store' ?>" method="POST">
             <div class="ui-grid-3">
                 <div class="ui-field">
                     <label class="ui-label">Mã giảm giá *</label>
@@ -177,7 +177,7 @@ $session_error = get_flash_message('error');
 
             <div style="display: flex; gap: 8px; margin-top: 10px;">
                 <button type="submit" class="ui-btn ui-btn-primary">Lưu</button>
-                <a href="/lego_shop_php/admin/voucher" class="ui-btn">Hủy</a>
+                <a href="/admin/voucher" class="ui-btn">Hủy</a>
             </div>
         </form>
     </div>
@@ -193,7 +193,7 @@ $session_error = get_flash_message('error');
                     <tbody>
                     <?php foreach ($usages as $u): ?>
                         <tr>
-                            <td><a href="/lego_shop_php/admin/order/detail/<?= $u['order_id'] ?>" class="ui-link">#DH-<?= $u['order_id'] ?></a></td>
+                            <td><a href="/admin/order/detail/<?= $u['order_id'] ?>" class="ui-link">#DH-<?= $u['order_id'] ?></a></td>
                             <td><?= htmlspecialchars($u['fullname']) ?></td>
                             <td><?= $fmt($u['discount_amount']) ?></td>
                             <td><?= $fmt($u['total_amount']) ?></td>

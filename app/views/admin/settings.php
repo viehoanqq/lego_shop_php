@@ -34,7 +34,7 @@
         </div>
     <?php endif; ?>
 
-    <form action="/lego_shop_php/admin/setting/update" method="POST" enctype="multipart/form-data">
+    <form action="/admin/setting/update" method="POST" enctype="multipart/form-data">
         <div class="settings-grid">
             
             <div class="dashboard-left">
@@ -120,7 +120,7 @@
                 <div class="admin-card">
                     <h3 class="card-title">Logo Cửa Hàng</h3>
                     <div class="form-group">
-                        <img src="/lego_shop_php/public/assets/images/<?= $settings['logo_url'] ?>" alt="Logo" class="logo-preview">
+                        <img src="/public/assets/images/<?= $settings['logo_url'] ?>" alt="Logo" class="logo-preview">
                         <input type="file" name="logo_upload" class="form-control" accept="image/*">
                     </div>
                 </div>
@@ -172,7 +172,7 @@
                                      'TCB' => 'Techcombank', 'ACB' => 'ACB', 'VPB' => 'VPBank', 'TPB' => 'TPBank', 'STB' => 'Sacombank',
                                      'VIB' => 'VIB', 'SHB' => 'SHB', 'HDB' => 'HDBank', 'OCB' => 'OCB', 'MSB' => 'MSB', 'EIB' => 'Eximbank',
                                      'LPB' => 'LPBank', 'SEAB' => 'SeABank', 'CAKE' => 'Cake', 'TIMO' => 'Timo'];
-                        $webhook_url = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST'] . '/lego_shop_php/payment/webhook';
+                        $webhook_url = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST'] . '/payment/webhook';
                     ?>
                     <div class="form-group">
                         <label class="form-label">Ngân hàng nhận tiền</label>

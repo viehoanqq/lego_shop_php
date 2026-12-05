@@ -316,7 +316,7 @@ php tests/run_tests.php --keep   # giữ lại DB test để xem dữ liệu
 2. Vào **Admin → Cài đặt hệ thống** (`/admin/setting`), nhập tài khoản ngân hàng nhận tiền và quét QR mẫu để kiểm tra.
 3. **Tự động xác nhận thanh toán** (khi chạy thật trên server có domain):
    - Đăng ký **SePay** hoặc **Casso**, liên kết với tài khoản ngân hàng.
-   - Webhook URL: `https://<domain>/lego_shop_php/payment/webhook`.
+   - Webhook URL: `https://<domain>/payment/webhook`.
    - API key: dòng `PAYMENT_WEBHOOK_KEY` trong file `.env`.
      - SePay gửi header `Authorization: Apikey <key>`.
      - Casso gửi header `Secure-Token: <key>`.

@@ -167,7 +167,7 @@ $session_error = get_flash_message('error');
 <?php if(!isset($is_form) || $is_form === false): ?>
     <div class="header">
         <div class="header-left">
-            <form action="/lego_shop_php/admin/product" method="GET" class="search-form">
+            <form action="/admin/product" method="GET" class="search-form">
                 <div class="search-box">
                     <i class="fa-solid fa-magnifying-glass"></i>
                     <input type="text" name="keyword" placeholder="Tìm tên sản phẩm, mã SKU..." value="<?= htmlspecialchars($_GET['keyword'] ?? '') ?>">
@@ -187,7 +187,7 @@ $session_error = get_flash_message('error');
                 </select>
             </form>
         </div>
-        <a href="/lego_shop_php/admin/product/add" class="btn-add-product">
+        <a href="/admin/product/add" class="btn-add-product">
             <i class="fa-solid fa-plus"></i> Thêm sản phẩm
         </a>
     </div>
@@ -211,9 +211,9 @@ $session_error = get_flash_message('error');
                     <tr style="<?= $p['status'] == 3 ? 'opacity: 0.6; background: #f8fafc;' : '' ?>">
                         <td>
                             <div class="product-cell">
-                                <img src="/lego_shop_php/public/assets/images/<?= !empty($p['main_image']) ? $p['main_image'] : 'default.jpg' ?>" class="img-product" onerror="this.src='https://placehold.co/60x60?text=LEGO'">
+                                <img src="/public/assets/images/<?= !empty($p['main_image']) ? $p['main_image'] : 'default.jpg' ?>" class="img-product" onerror="this.src='https://placehold.co/60x60?text=LEGO'">
                                 <div>
-                                    <a href="/lego_shop_php/admin/product/edit/<?= $p['id'] ?>" style="text-decoration: none; display: block;">
+                                    <a href="/admin/product/edit/<?= $p['id'] ?>" style="text-decoration: none; display: block;">
                                         <div style="font-weight: 700; color: #3182ce;"><?= htmlspecialchars($p['name']) ?></div>
                                     </a>
                                     <div style="font-size: 11px; color: #a0aec0;">SKU: <?= strtoupper($p['sku']) ?></div>
@@ -243,11 +243,11 @@ $session_error = get_flash_message('error');
                         </td>
                         <td>
                             <div style="display: flex; gap: 8px; justify-content: center;">
-                                <a href="/lego_shop_php/admin/product/edit/<?= $p['id'] ?>" class="btn-action" title="Chỉnh sửa" style="color: #3182ce; border-color: #3182ce;">
+                                <a href="/admin/product/edit/<?= $p['id'] ?>" class="btn-action" title="Chỉnh sửa" style="color: #3182ce; border-color: #3182ce;">
                                     <i class="fa-solid fa-pen-to-square"></i>
                                 </a>
                                 <?php if($p['status'] == 3): ?>
-                                    <a href="/lego_shop_php/admin/product/restore/<?= $p['id'] ?>" class="btn-action" style="color: #38a169; border-color: #38a169;" title="Khôi phục bán lại" data-confirm="Bạn muốn khôi phục sản phẩm này?">
+                                    <a href="/admin/product/restore/<?= $p['id'] ?>" class="btn-action" style="color: #38a169; border-color: #38a169;" title="Khôi phục bán lại" data-confirm="Bạn muốn khôi phục sản phẩm này?">
                                         <i class="fa-solid fa-rotate-left"></i>
                                     </a>
                                 <?php else: ?>
@@ -256,10 +256,10 @@ $session_error = get_flash_message('error');
                                         $btnIcon  = $isActive ? 'fa-eye-slash' : 'fa-eye';
                                         $btnColor = $isActive ? '#dd6b20' : '#38a169'; 
                                     ?>
-                                    <a href="/lego_shop_php/admin/product/toggleStatus/<?= $p['id'] ?>?current=<?= $p['status'] ?>" class="btn-action" style="color: <?= $btnColor ?>; border-color: <?= $btnColor ?>;" title="<?= $isActive ? 'Ẩn / Khóa' : 'Hiện / Mở bán' ?>">
+                                    <a href="/admin/product/toggleStatus/<?= $p['id'] ?>?current=<?= $p['status'] ?>" class="btn-action" style="color: <?= $btnColor ?>; border-color: <?= $btnColor ?>;" title="<?= $isActive ? 'Ẩn / Khóa' : 'Hiện / Mở bán' ?>">
                                         <i class="fa-solid <?= $btnIcon ?>"></i>
                                     </a>
-                                    <a href="/lego_shop_php/admin/product/delete/<?= $p['id'] ?>" class="btn-action" style="color: #e53e3e; border-color: #e53e3e;" data-confirm="Bạn có chắc muốn xóa/ẩn sản phẩm này?">
+                                    <a href="/admin/product/delete/<?= $p['id'] ?>" class="btn-action" style="color: #e53e3e; border-color: #e53e3e;" data-confirm="Bạn có chắc muốn xóa/ẩn sản phẩm này?">
                                         <i class="fa-solid fa-trash"></i>
                                     </a>
                                 <?php endif; ?>
@@ -290,7 +290,7 @@ $session_error = get_flash_message('error');
             <?= isset($product) ? '<i class="fa-solid fa-pen-to-square" style="color: #3182ce;"></i> Chỉnh sửa: ' . htmlspecialchars($product['name']) : '<i class="fa-solid fa-folder-plus" style="color: #38a169;"></i> Thêm sản phẩm mới' ?>
         </h3>
         
-        <form id="productForm" action="<?= isset($product) ? '/lego_shop_php/admin/product/update/'.$product['id'] : '/lego_shop_php/admin/product/store' ?>" method="POST" enctype="multipart/form-data">
+        <form id="productForm" action="<?= isset($product) ? '/admin/product/update/'.$product['id'] : '/admin/product/store' ?>" method="POST" enctype="multipart/form-data">
             <div style="display: flex; gap: 25px; flex-wrap: wrap;">
                 <div style="flex: 2; min-width: 400px;">
                     <div class="section-block">
@@ -399,7 +399,7 @@ $session_error = get_flash_message('error');
                             </div>
                             <?php if(isset($product)): ?>
                                 <small style="color:#e53e3e; margin-top:6px; font-weight: 600;">
-                                    <i class="fa-solid fa-lock" style="margin-right: 4px;"></i> Đã khóa. Vui lòng cập nhật qua <a href="/lego_shop_php/admin/price" style="color: #3182ce; text-decoration: underline;">Quản lý Giá bán</a>.
+                                    <i class="fa-solid fa-lock" style="margin-right: 4px;"></i> Đã khóa. Vui lòng cập nhật qua <a href="/admin/price" style="color: #3182ce; text-decoration: underline;">Quản lý Giá bán</a>.
                                 </small>
                             <?php else: ?>
                                 <small style="color:#718096; margin-top:4px;">Hệ thống sẽ gợi ý giá bán dựa trên tỉ lệ này khi nhập hàng.</small>
@@ -414,7 +414,7 @@ $session_error = get_flash_message('error');
         <input type="file" id="main_image" name="main_image" accept="image/*" style="display: none;" onchange="previewImage(this)">
         <div class="image-upload-box" onclick="document.getElementById('main_image').click()" style="height: 180px;">
             <?php if(!empty($product['main_image'])): ?>
-                <img id="image_preview" src="/lego_shop_php/public/assets/images/<?= htmlspecialchars((string)($product['main_image'])) ?>">
+                <img id="image_preview" src="/public/assets/images/<?= htmlspecialchars((string)($product['main_image'])) ?>">
                 <div class="image-upload-placeholder" id="image_placeholder" style="display:none;">
                     <i class="fa-solid fa-cloud-arrow-up"></i><br>Đổi ảnh khác
                 </div>
@@ -446,7 +446,7 @@ $session_error = get_flash_message('error');
             <?php if(isset($gallery) && !empty($gallery)): ?>
                 <?php foreach($gallery as $img): ?>
                     <div class="gallery-item existing-image" id="img-box-<?= $img['id'] ?>">
-                        <img src="/lego_shop_php/public/assets/images/<?= htmlspecialchars((string)($img['image_url'])) ?>">
+                        <img src="/public/assets/images/<?= htmlspecialchars((string)($img['image_url'])) ?>">
                         <span style="position: absolute; bottom: 0; background: rgba(71, 85, 105, 0.9); color: #fff; font-size: 10px; width: 100%; text-align: center; padding: 2px 0;">Ảnh cũ</span>
                         <button type="button" class="btn-remove-img" onclick="deleteExistingImage(<?= $img['id'] ?>)" title="Xóa vĩnh viễn ảnh này">
                             <i class="fa-solid fa-trash-can"></i>
@@ -462,7 +462,7 @@ $session_error = get_flash_message('error');
             </div>
             <div style="display: flex; gap: 12px; margin-top: 10px; border-top: 1px solid #e2e8f0; padding-top: 20px;">
                 <button type="submit" class="btn-submit"><i class="fa-solid fa-floppy-disk"></i> Lưu toàn bộ thông tin</button>
-                <a href="/lego_shop_php/admin/product" style="padding: 10px 20px; color: #475569; text-decoration: none; font-weight: 600; background: #edf2f7; border-radius: 8px;">Quay lại</a>
+                <a href="/admin/product" style="padding: 10px 20px; color: #475569; text-decoration: none; font-weight: 600; background: #edf2f7; border-radius: 8px;">Quay lại</a>
             </div>
         </form>
     </div>
@@ -585,7 +585,7 @@ $session_error = get_flash_message('error');
     function deleteGalleryImage(imageId) {
         uiConfirm('Bạn có chắc muốn xóa ảnh này khỏi hệ thống?', { danger: true, okText: 'Xóa' }).then(ok => { if (!ok) return;
             // Bạn cần tạo 1 route trong Controller để xử lý việc này
-            fetch(`/lego_shop_php/admin/product/deleteImageAjax?id=${imageId}`, {
+            fetch(`/admin/product/deleteImageAjax?id=${imageId}`, {
                 method: 'POST'
             })
             .then(response => response.json())
@@ -676,7 +676,7 @@ $session_error = get_flash_message('error');
     // ==========================================
     function deleteExistingImage(imageId) {
         uiConfirm('Bạn có chắc muốn xóa vĩnh viễn ảnh này khỏi hệ thống? Hành động này không thể hoàn tác!', { danger: true, okText: 'Xóa' }).then(ok => { if (!ok) return;
-            fetch(`/lego_shop_php/admin/product/deleteImageAjax?id=${imageId}`, {
+            fetch(`/admin/product/deleteImageAjax?id=${imageId}`, {
                 method: 'POST'
             })
             .then(response => response.json())

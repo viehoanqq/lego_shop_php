@@ -35,7 +35,7 @@ Cách 2 và 3 **không phụ thuộc** vào việc bật sandbox. Sandbox chỉ 
 ## 2. Bật / tắt sandbox
 
 **Qua trang admin (khuyên dùng):**
-1. Đăng nhập admin: `http://localhost/lego_shop_php/admin/login` (`admin` / `123456`).
+1. Đăng nhập admin: `http://lego.local/admin/login` (`admin` / `123456`).
 2. Vào **Cài đặt hệ thống** (`/admin/setting`) → khung **Thanh toán VietQR & Hoàn tiền**.
 3. Tick / bỏ tick **"Chế độ giả lập thanh toán"** → **Lưu toàn bộ cài đặt**.
 
@@ -85,7 +85,7 @@ Cách này gửi đúng định dạng dữ liệu mà SePay/Casso gửi khi có
 
 ### 4.1 Lấy thông tin cần thiết
 
-- **Webhook URL:** `http://localhost/lego_shop_php/payment/webhook`
+- **Webhook URL:** `http://lego.local/payment/webhook`
 - **API key:** mở file `.env` ở thư mục gốc dự án, lấy giá trị dòng `PAYMENT_WEBHOOK_KEY=...`.
 - **Mã đơn và số tiền:** đặt một đơn VietQR (mục 3, bước 2–3), xem số đơn (ví dụ `#35`) và tổng tiền trên trang QR. Nội dung chuyển khoản là `LEGO35`.
 
@@ -94,7 +94,7 @@ Cách này gửi đúng định dạng dữ liệu mà SePay/Casso gửi khi có
 **Git Bash / Linux / macOS:**
 ```bash
 KEY="<api-key>"
-curl -X POST "http://localhost/lego_shop_php/payment/webhook" \
+curl -X POST "http://lego.local/payment/webhook" \
   -H "Authorization: Apikey $KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -118,14 +118,14 @@ $body = @{
     content        = "NGUYEN VAN A chuyen tien LEGO35"
     referenceCode  = "FT0001"
 } | ConvertTo-Json
-Invoke-RestMethod -Method Post -Uri "http://localhost/lego_shop_php/payment/webhook" `
+Invoke-RestMethod -Method Post -Uri "http://lego.local/payment/webhook" `
     -Headers @{ Authorization = "Apikey $key" } -ContentType "application/json; charset=utf-8" -Body $body
 ```
 
 ### 4.3 Gửi theo định dạng Casso
 
 ```bash
-curl -X POST "http://localhost/lego_shop_php/payment/webhook" \
+curl -X POST "http://lego.local/payment/webhook" \
   -H "Secure-Token: $KEY" \
   -H "Content-Type: application/json" \
   -d '{ "error": 0, "data": [ { "tid": "TEST-0002", "amount": 228000, "description": "LEGO35 thanh toan" } ] }'
@@ -179,7 +179,7 @@ Dùng khi muốn kiểm tra lần cuối với ngân hàng thật. **Cách này 
    ```
    Lấy URL được cấp, ví dụ `https://abcd-1234.ngrok-free.app`.
 2. **Cấu hình webhook ở SePay hoặc Casso:**
-   - URL: `https://abcd-1234.ngrok-free.app/lego_shop_php/payment/webhook`
+   - URL: `https://abcd-1234.ngrok-free.app/payment/webhook`
    - Xác thực: chọn kiểu **API Key** và dán API key của shop (`PAYMENT_WEBHOOK_KEY` trong `.env`). SePay sẽ gửi header `Authorization: Apikey <key>`.
    - Nếu dịch vụ không cho đặt header theo kiểu trên, thêm `?key=<api-key>` vào cuối URL.
 3. **Đặt tài khoản nhận tiền** trong **Cài đặt hệ thống** trùng với tài khoản đã liên kết ở SePay/Casso.
@@ -258,6 +258,6 @@ DELETE FROM accounts WHERE email = 'email-test@example.com';  -- users, địa c
 - [ ] Nhập đúng **ngân hàng / số tài khoản / chủ tài khoản** và quét QR mẫu trong trang Cài đặt để kiểm tra.
 - [ ] Đổi API key: tạo key mới bằng `php -r "echo bin2hex(random_bytes(24));"`, sửa dòng `PAYMENT_WEBHOOK_KEY` trong `.env` trên server, rồi cập nhật key mới bên SePay/Casso.
 - [ ] Trong `.env` trên server: `APP_ENV=production`, `APP_DEBUG=false`, đặt mật khẩu DB riêng (`DB_USER`, `DB_PASS`).
-- [ ] Webhook URL dùng **HTTPS** và domain thật: `https://<domain>/lego_shop_php/payment/webhook`.
+- [ ] Webhook URL dùng **HTTPS** và domain thật: `https://<domain>/payment/webhook`.
 - [ ] Xóa giao dịch test (mục 8) để báo cáo ở `/admin/payment` không bị lẫn.
 - [ ] Chọn thời gian **hết hạn thanh toán** phù hợp (mặc định 30 phút).
