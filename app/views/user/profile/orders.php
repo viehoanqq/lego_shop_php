@@ -14,7 +14,7 @@
                         <div style="text-align: center; padding: 40px; color: #888;">
                             <i class="fa-solid fa-box-open" style="font-size: 45px; margin-bottom: 15px; color: #ddd;"></i>
                             <p style="font-size: 16px;">Bạn chưa có đơn hàng nào.</p>
-                            <a href="/home" class="btn-submit-modal" style="display: inline-block; margin-top: 15px; text-decoration: none;">Mua sắm ngay</a>
+                            <a href="home" class="btn-submit-modal" style="display: inline-block; margin-top: 15px; text-decoration: none;">Mua sắm ngay</a>
                         </div>
                     <?php else: ?>
                         <?php 
@@ -68,7 +68,7 @@
                                     </p>
                                 </div>
                                 <?php if ($order['payment_method'] === 'vietqr' && $order['payment_status'] === 'unpaid' && $st === 'pending'): ?>
-                                    <a href="/checkout/payment?order_id=<?= (int)$order['id'] ?>" class="btn-pay-now">
+                                    <a href="checkout/payment?order_id=<?= (int)$order['id'] ?>" class="btn-pay-now">
                                         Thanh toán ngay
                                     </a>
                                 <?php endif; ?>
@@ -187,7 +187,7 @@
                 <div id="md_cancel_init_box" style="display: flex; gap: 10px; flex-wrap: wrap;">
                     <a href="javascript:void(0)" id="md_cancel_btn" class="btn-cancel-order" onclick="showCancelInput()" style="display: none;">Hủy đơn hàng này</a>
                     <a href="javascript:void(0)" id="md_return_btn" class="btn-return-order" onclick="showReturnInput()" style="display: none;"><i class="fa-solid fa-rotate-left"></i> Trả hàng / Hoàn tiền</a>
-                    <a href="#" id="md_pay_btn" class="btn-pay-now" style="display: none; margin: 0;"><i class="fa-solid fa-qrcode"></i> Thanh toán ngay</a>
+                    <a href="<?= htmlspecialchars(app_current_path(), ENT_QUOTES, 'UTF-8') ?>#" id="md_pay_btn" class="btn-pay-now" style="display: none; margin: 0;"><i class="fa-solid fa-qrcode"></i> Thanh toán ngay</a>
                 </div>
                 <div style="font-size: 16px; color: #333;">
                     Tổng cộng: <strong id="md_total_amount" style="color: #a4161a; font-size: 22px;">0đ</strong>
@@ -360,7 +360,7 @@ document.addEventListener("DOMContentLoaded", function() {
             hideCancelInput();
             hideReturnInput();
 
-            fetch('/profile/getOrderDetailsAjax', {
+            fetch(window.appUrl('profile/getOrderDetailsAjax'), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ order_id: orderId })
@@ -443,7 +443,7 @@ document.addEventListener("DOMContentLoaded", function() {
                     // Nút thanh toán lại / trả hàng
                     const payBtn = document.getElementById('md_pay_btn');
                     if (order.payment_method === 'vietqr' && order.payment_status === 'unpaid' && order.status === 'pending') {
-                        payBtn.href = '/checkout/payment?order_id=' + order.id;
+                        payBtn.href = 'checkout/payment?order_id=' + order.id;
                         payBtn.style.display = 'inline-block';
                     } else {
                         payBtn.style.display = 'none';
@@ -484,7 +484,7 @@ document.addEventListener("DOMContentLoaded", function() {
                         const tr = `
                             <tr>
                                 <td style="padding: 12px 15px; border-bottom: 1px solid #eee; display: flex; align-items: flex-start; gap: 12px;">
-                                    <img src="/public/assets/images/${escapeHtml(imgUrl)}" style="width:45px; height:45px; object-fit:contain; border:1px solid #ddd; border-radius:6px; background:#fff;">
+                                    <img src="public/assets/images/${escapeHtml(imgUrl)}" style="width:45px; height:45px; object-fit:contain; border:1px solid #ddd; border-radius:6px; background:#fff;">
                                     <div>
                                         <span style="font-weight: 500; color: #333;">${escapeHtml(item.name)}</span>
                                         ${reviewBtnHtml}
@@ -533,7 +533,7 @@ document.addEventListener("DOMContentLoaded", function() {
         this.innerText = 'ĐANG XỬ LÝ...';
         this.disabled = true;
 
-        fetch('/checkout/cancelOrderAjax', {
+        fetch(window.appUrl('checkout/cancelOrderAjax'), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
@@ -568,7 +568,7 @@ document.addEventListener("DOMContentLoaded", function() {
             showToast('Vui lòng nhập đầy đủ tài khoản nhận tiền hoàn!', 'error'); return;
         }
         this.disabled = true;
-        fetch('/profile/updateRefundBankAjax', {
+        fetch(window.appUrl('profile/updateRefundBankAjax'), {
             method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
         })
         .then(res => res.json())
@@ -600,7 +600,7 @@ document.addEventListener("DOMContentLoaded", function() {
         btn.innerText = 'ĐANG GỬI...';
         btn.disabled = true;
 
-        fetch('/profile/requestRefundAjax', { method: 'POST', body: fd })
+        fetch(window.appUrl('profile/requestRefundAjax'), { method: 'POST', body: fd })
         .then(res => res.json())
         .then(data => {
             if (data.success) {
@@ -679,7 +679,7 @@ document.addEventListener("DOMContentLoaded", function() {
         btn.innerHTML = 'ĐANG GỬI...';
         btn.style.pointerEvents = 'none';
 
-        fetch('/checkout/submitReviewAjax', {
+        fetch(window.appUrl('checkout/submitReviewAjax'), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ product_id: productId, rating: rating, comment: comment })
@@ -722,7 +722,7 @@ function openReviewModal(productId, productName) {
 
     document.getElementById('reviewModal').classList.add('show');
 
-    fetch(`/checkout/getReviewAjax?product_id=${productId}`)
+    fetch(`${window.appUrl('checkout/getReviewAjax')}?product_id=${productId}`)
     .then(res => res.json())
     .then(data => {
         submitBtn.style.pointerEvents = 'auto';

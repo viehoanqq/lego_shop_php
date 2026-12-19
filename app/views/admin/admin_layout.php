@@ -3,21 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <base href="<?= htmlspecialchars(app_url(''), ENT_QUOTES, 'UTF-8') ?>">
+    <script>
+        window.appUrl = function (path) {
+            const base = document.querySelector('base');
+            const value = String(path);
+            const basePath = new URL(base.href).pathname;
+            if (value.startsWith(basePath)) return value;
+            const target = new URL(value.replace(/^\/+/, ''), base.href);
+            return target.pathname + target.search + target.hash;
+        };
+    </script>
     <title><?= $title ?? 'Quản lý LEGO Store' ?></title>
-    <link rel="stylesheet" href="/public/assets/vendor/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="public/assets/vendor/fontawesome/css/all.min.css" />
         <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/public/assets/css/admin_global.css">
-    <link rel="stylesheet" href="/public/assets/css/admin.css">
-    <link rel="stylesheet" href="/public/assets/css/admin_dashboard.css">
-    <link rel="stylesheet" href="/public/assets/css/admin_profile.css">
-    <link rel="stylesheet" href="/public/assets/css/admin_ui.css">
-    <script src="/public/assets/js/ui-dialog.js"></script>
+    <link rel="stylesheet" href="public/assets/css/admin_global.css">
+    <link rel="stylesheet" href="public/assets/css/admin.css">
+    <link rel="stylesheet" href="public/assets/css/admin_dashboard.css">
+    <link rel="stylesheet" href="public/assets/css/admin_profile.css">
+    <link rel="stylesheet" href="public/assets/css/admin_ui.css">
+    <script src="public/assets/js/ui-dialog.js"></script>
     <?php $flash_dialog = function_exists('get_flash_message') ? get_flash_message('dialog') : null; if ($flash_dialog): ?>
     <script>document.addEventListener('DOMContentLoaded', () => uiAlert(<?= json_encode($flash_dialog) ?>));</script>
     <?php endif; ?>
-    <script src="/public/assets/js/admin.js" defer></script>
+    <script src="public/assets/js/admin.js" defer></script>
 </head>
 <body>
     <?php require_once __DIR__ . '/../components/admin_sidebar.php'; ?>
@@ -60,7 +71,7 @@ document.addEventListener("DOMContentLoaded", function() {
             contentArea.style.opacity = '0.5';
             contentArea.style.transition = '0.3s';
 
-            fetch(href)
+            fetch(window.appUrl(href))
                 .then(response => response.text())
                 .then(html => {
                     // Tạo một tài liệu ảo để bóc tách dữ liệu trả về
@@ -75,7 +86,7 @@ document.addEventListener("DOMContentLoaded", function() {
                     contentArea.style.opacity = '1';
 
                     // Cập nhật URL trên thanh địa chỉ để nút Back/Forward vẫn dùng được
-                    window.history.pushState({path: href}, '', href);
+                    window.history.pushState({path: href}, '', window.appUrl(href));
 
                     // Cập nhật class Active cho menu
                     sidebarLinks.forEach(l => l.classList.remove('active'));
@@ -99,7 +110,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 })
                 .catch(err => {
                     console.error('Lỗi load trang:', err);
-                    window.location.href = href; // Nếu lỗi AJAX thì cho load trang kiểu cũ
+                    window.location.href = window.appUrl(href); // Nếu lỗi AJAX thì cho load trang kiểu cũ
                 });
         });
     });

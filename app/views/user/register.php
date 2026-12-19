@@ -6,7 +6,7 @@ $error = $data['error'] ?? null;
 <style>
     /* Đồng bộ Background với trang Login */
     .register-wrapper { 
-        background: url('/public/assets/images/login-bgr.webp') no-repeat center center;
+        background: url('public/assets/images/login-bgr.webp') no-repeat center center;
         background-size: cover; 
         padding: 40px 0; 
         min-height: 100vh; 
@@ -73,7 +73,7 @@ $error = $data['error'] ?? null;
 <div class="register-wrapper">
     <div class="register-card">
         <div class="register-header">
-            <img src="/public/assets/images/logo.png" alt="LEGO World">
+            <img src="public/assets/images/logo.png" alt="LEGO World">
             <h2>ĐĂNG KÝ THÀNH VIÊN</h2>
         </div>
         
@@ -82,7 +82,7 @@ $error = $data['error'] ?? null;
                 <div class="alert-danger"><?= $error ?></div>
             <?php endif; ?>
 
-            <form id="registerForm" action="/account/actionRegister" method="POST" novalidate>
+            <form id="registerForm" action="account/actionRegister" method="POST" novalidate>
                 <div class="form-section">TÀI KHOẢN</div>
                 <div class="form-row">
                     <div class="form-group">
@@ -150,14 +150,14 @@ $error = $data['error'] ?? null;
 
                 <div class="terms-group">
                     <input type="checkbox" class= "terms" id="terms" name="terms" required <?= isset($old['terms']) ? 'checked' : '' ?>>
-                    <label for="terms">Tôi đã đọc và đồng ý với <a href="#">Điều khoản dịch vụ</a> *</label>
+                    <label for="terms">Tôi đã đọc và đồng ý với <a href="<?= htmlspecialchars(app_current_path(), ENT_QUOTES, 'UTF-8') ?>#">Điều khoản dịch vụ</a> *</label>
                 </div>
 
                 <button type="submit" class="btn-submit">ĐĂNG KÝ NGAY</button>
             </form>
 
             <div class="auth-links">
-                Đã có tài khoản? <a href="/account/login">Quay lại trang Đăng nhập</a>
+                Đã có tài khoản? <a href="account/login">Quay lại trang Đăng nhập</a>
             </div>
         </div>
     </div>

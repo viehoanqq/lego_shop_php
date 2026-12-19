@@ -24,12 +24,12 @@ $rf_type = ['cancel' => 'Hủy đơn đã thanh toán', 'return' => 'Trả hàng
                     <div class="refund-card">
                         <div class="refund-head">
                             <div>
-                                <strong>Đơn hàng <a href="/checkout/view_order?order_id=<?= (int)$r['order_id'] ?>">#<?= (int)$r['order_id'] ?></a></strong>
+                                <strong>Đơn hàng <a href="checkout/view_order?order_id=<?= (int)$r['order_id'] ?>">#<?= (int)$r['order_id'] ?></a></strong>
                                 <span class="refund-status <?= in_array($r['status'], ['pending', 'approved']) ? 'open' : '' ?>"><?= $rf_status[$r['status']] ?? $r['status'] ?></span>
                             </div>
                             <div class="refund-right">
                                 <span class="refund-date"><?= date('d/m/Y H:i', strtotime($r['created_at'])) ?></span>
-                                <a href="/checkout/view_order?order_id=<?= (int)$r['order_id'] ?>" class="refund-view"><i class="fa-solid fa-eye"></i> Xem</a>
+                                <a href="checkout/view_order?order_id=<?= (int)$r['order_id'] ?>" class="refund-view"><i class="fa-solid fa-eye"></i> Xem</a>
                             </div>
                         </div>
                         <p><?= $rf_type[$r['type']] ?? $r['type'] ?> · <strong><?= number_format($r['amount'], 0, ',', '.') ?>đ</strong>

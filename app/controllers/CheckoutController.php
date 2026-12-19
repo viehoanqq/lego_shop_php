@@ -10,7 +10,7 @@ class CheckoutController extends Controller {
     public function __construct() {
         if (session_status() === PHP_SESSION_NONE) { session_start(); }
         if (!isset($_SESSION['user_id'])) {
-            header("Location: /account/login");
+            header('Location: ' . app_url("account/login"));
             exit;
         }
     }
@@ -40,7 +40,7 @@ class CheckoutController extends Controller {
 
         $cart_items = $cartModel->getCartItems($_SESSION['user_id']);
         if (empty($cart_items)) {
-            header("Location: /cart");
+            header('Location: ' . app_url("cart"));
             exit;
         }
 
@@ -113,7 +113,7 @@ class CheckoutController extends Controller {
 
     public function process() {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header("Location: /checkout");
+            header('Location: ' . app_url("checkout"));
             exit;
         }
 
@@ -123,20 +123,20 @@ class CheckoutController extends Controller {
 
         if (!in_array($payment_method, $this->allowed_methods, true)) {
             set_flash_message('dialog', 'Phương thức thanh toán không hợp lệ!');
-            header("Location: /checkout");
+            header('Location: ' . app_url("checkout"));
             exit;
         }
 
         if (empty($address_id) || $address_id === 'new') {
             set_flash_message('dialog', 'Vui lòng chọn hoặc lưu địa chỉ giao hàng!');
-            header("Location: /checkout");
+            header('Location: ' . app_url("checkout"));
             exit;
         }
 
         $cartModel = $this->model('CartModel');
         $cart_items = $cartModel->getCartItems($user_id);
         if (empty($cart_items)) {
-            header("Location: /cart");
+            header('Location: ' . app_url("cart"));
             exit;
         }
 
@@ -145,7 +145,7 @@ class CheckoutController extends Controller {
         $address = $userModel->getAddressById($address_id, $user_id);
         if (!$address) {
             set_flash_message('dialog', 'Địa chỉ không hợp lệ!');
-            header("Location: /checkout");
+            header('Location: ' . app_url("checkout"));
             exit;
         }
 
@@ -226,22 +226,22 @@ class CheckoutController extends Controller {
         } catch (RuntimeException $e) {
             $db->rollback();
             set_flash_message('dialog', $e->getMessage());
-            header("Location: /checkout");
+            header('Location: ' . app_url("checkout"));
             exit;
         } catch (Exception $e) {
             $db->rollback();
             error_log('Checkout error: ' . $e->getMessage());
             set_flash_message('dialog', 'Lỗi hệ thống khi tạo đơn hàng!');
-            header("Location: /checkout");
+            header('Location: ' . app_url("checkout"));
             exit;
         }
 
         unset($_SESSION['voucher_code']);
 
         if ($payment_method === 'vietqr' && $total_amount > 0) {
-            header("Location: /checkout/payment?order_id=" . $order_id);
+            header('Location: ' . app_url("checkout/payment?order_id=") . $order_id);
         } else {
-            header("Location: /checkout/success?order_id=" . $order_id);
+            header('Location: ' . app_url("checkout/success?order_id=") . $order_id);
         }
         exit;
     }
@@ -252,7 +252,7 @@ class CheckoutController extends Controller {
         $orderModel = $this->model('OrderModel');
         $order = $orderModel->getOrderById($order_id);
         if (!$order || $order['user_id'] != $_SESSION['user_id']) {
-            header("Location: /profile/orders");
+            header('Location: ' . app_url("profile/orders"));
             exit;
         }
 
@@ -274,13 +274,13 @@ class CheckoutController extends Controller {
         $order = $orderModel->getOrderById($order_id);
 
         if (!$order || $order['user_id'] != $_SESSION['user_id'] || $order['payment_method'] !== 'vietqr') {
-            header("Location: /profile/orders");
+            header('Location: ' . app_url("profile/orders"));
             exit;
         }
 
         // Đã thanh toán rồi thì sang trang thành công
         if ($order['payment_status'] !== 'unpaid') {
-            header("Location: /checkout/success?order_id=" . $order_id);
+            header('Location: ' . app_url("checkout/success?order_id=") . $order_id);
             exit;
         }
 
@@ -301,7 +301,7 @@ class CheckoutController extends Controller {
         $order_id = $_GET['order_id'] ?? 0;
 
         if (!$order_id) {
-            header("Location: /home");
+            header('Location: ' . app_url("home"));
             exit;
         }
 
@@ -310,7 +310,7 @@ class CheckoutController extends Controller {
 
         if (!$order || $order['user_id'] != $_SESSION['user_id']) {
             set_flash_message('dialog', 'Không tìm thấy đơn hàng!');
-            header("Location: /profile/orders");
+            header('Location: ' . app_url("profile/orders"));
             exit;
         }
 

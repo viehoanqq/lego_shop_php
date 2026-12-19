@@ -5,7 +5,7 @@ class WishlistController extends Controller {
         
         // 1. Kiểm tra đăng nhập (Bảo mật)
         if (!isset($_SESSION['user_account_id'])) {
-            header("Location: /account/login");
+            header('Location: ' . app_url("account/login"));
             exit;
         }
 

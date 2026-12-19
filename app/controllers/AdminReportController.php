@@ -3,7 +3,7 @@ class AdminReportController extends Controller {
     
     public function __construct() {
         if (!isset($_SESSION['admin_id'])) { 
-            header("Location: /admin/login");
+            header('Location: ' . app_url("admin/login"));
             exit; 
         }
     }

@@ -1,261 +1,142 @@
-﻿# LEGO World Store
+# LEGO World Store
 
-Website bán đồ chơi LEGO viết bằng **PHP thuần theo mô hình MVC**, chạy trên XAMPP (Apache + MySQL/MariaDB).
+Website bán đồ chơi LEGO viết bằng PHP thuần theo mô hình MVC, sử dụng MySQL/MariaDB.
 
-**Khách hàng:**
-- Xem sản phẩm, tìm kiếm / lọc, yêu thích, giỏ hàng.
-- Đặt hàng, dùng **mã giảm giá**, thanh toán **COD** hoặc **chuyển khoản VietQR** (tự xác nhận qua webhook ngân hàng).
-- Theo dõi đơn, hủy đơn, **trả hàng / hoàn tiền**, đánh giá sản phẩm.
+## Chức năng
 
-**Quản trị:**
-- Sản phẩm, danh mục, giá bán.
-- Nhà cung cấp, phiếu nhập, tồn kho.
-- Đơn hàng, khách hàng, đánh giá.
-- Mã giảm giá, hoàn tiền, giao dịch VietQR.
-- Báo cáo, cài đặt cửa hàng.
-
-Giao diện dùng được trên cả máy tính và điện thoại.
-
----
-
-## Mục lục
-
-1. [Yêu cầu](#1-yêu-cầu)
-2. [Cài đặt và chạy](#2-cài-đặt-và-chạy)
-3. [Tài khoản và đường dẫn](#3-tài-khoản-và-đường-dẫn)
-4. [Cấu hình `.env`](#4-cấu-hình-env)
-5. [Thanh toán VietQR](#5-thanh-toán-vietqr)
-6. [Chạy test](#6-chạy-test)
-7. [Cấu trúc thư mục](#7-cấu-trúc-thư-mục)
-8. [Xử lý sự cố](#8-xử-lý-sự-cố)
-9. [Đưa lên server thật](#9-đưa-lên-server-thật)
-10. [Tài liệu khác](#10-tài-liệu-khác)
-
----
+- Khách hàng: xem/tìm kiếm sản phẩm, lọc sản phẩm, yêu thích, giỏ hàng, đặt hàng, voucher, thanh toán COD/VietQR, theo dõi đơn, đánh giá và yêu cầu trả hàng/hoàn tiền.
+- Quản trị: sản phẩm, danh mục, giá, nhà cung cấp, nhập hàng, tồn kho, đơn hàng, khách hàng, voucher, thanh toán, hoàn tiền, báo cáo và cài đặt cửa hàng.
 
 ## 1. Yêu cầu
 
-| Thành phần | Phiên bản |
-|---|---|
-| [XAMPP](https://www.apachefriends.org/) | Bản có **PHP 8.1 trở lên** (đã chạy trên XAMPP 8.2.12: PHP 8.2, MariaDB 10.4) |
-| Apache module | `mod_rewrite` (XAMPP bật sẵn) |
-| PHP extension | `mysqli`, `fileinfo`, `mbstring` (XAMPP bật sẵn) |
-| Trình duyệt | Chrome, Edge hoặc Firefox bản mới |
+- XAMPP có PHP 8.1 trở lên, Apache và MySQL/MariaDB.
+- PHP extensions: `mysqli`, `fileinfo`, `mbstring`.
+- Apache `mod_rewrite` được bật và thư mục ứng dụng cho phép `.htaccess` (`AllowOverride All`).
+- Trình duyệt hiện đại.
 
-Không cần Composer hay Node.js.
+Không cần Composer hoặc Node.js.
 
----
+## 2. Cài đặt và chạy trên máy local
 
-## 2. Cài đặt và chạy
+Ứng dụng tự nhận diện thư mục cài đặt, nên có thể chạy trực tiếp trong thư mục con của XAMPP mà không cần VirtualHost.
 
-> **Quan trọng:** ứng dụng dùng URL tính từ gốc domain (`/home`, `/admin/login`). Web server phải đặt thư mục dự án làm **document root**; không chạy ứng dụng dưới `/lego_shop_php/`.
+### Bước 1: Đặt mã nguồn
 
-### Bước 1 – Lấy mã nguồn
+Clone vào thư mục dễ quản lý, ví dụ:
 
-Có 2 cách, chọn một:
-
-**Cách A – đặt thẳng vào htdocs (đơn giản nhất):**
-```bash
+```powershell
 cd C:\xampp\htdocs
-git clone <url-repo> lego_shop_php
+git clone https://github.com/viehoanqq/lego_shop_php.git
 ```
 
-**Cách B – để code ở ổ khác, tạo liên kết vào htdocs.** Mở **Command Prompt bằng quyền Administrator**:
-```bat
-mklink /D "C:\xampp\htdocs\lego_shop_php" "E:\duong-dan\toi\lego_shop_php"
-```
+Nếu mã nguồn ở `C:\xampp\htdocs\lego_shop_php`, mở <http://localhost/lego_shop_php/>. Nếu đặt trong thư mục khác bên dưới `htdocs`, thay `lego_shop_php` trong URL bằng tên thư mục đó.
 
-Với XAMPP, tạo VirtualHost để thư mục dự án là document root. Thêm vào `C:\xampp\apache\conf\extra\httpd-vhosts.conf`:
+### Bước 2: Bật Apache và MySQL
+
+Mở XAMPP Control Panel và Start **Apache** cùng **MySQL**. Nếu Apache chưa bật `mod_rewrite`, mở `C:\xampp\apache\conf\httpd.conf` và bỏ dấu `#` ở dòng:
+
 ```apache
-<VirtualHost *:80>
-    ServerName lego.local
-    DocumentRoot "C:/xampp/htdocs/lego_shop_php"
-    <Directory "C:/xampp/htdocs/lego_shop_php">
-        AllowOverride All
-        Require all granted
-    </Directory>
-</VirtualHost>
-```
-Thêm `127.0.0.1 lego.local` vào file `C:\Windows\System32\drivers\etc\hosts`, rồi khởi động lại Apache.
-
-### Bước 2 – Bật XAMPP
-
-Mở **XAMPP Control Panel** → bấm **Start** cho **Apache** và **MySQL**.
-
-### Bước 3 – Tạo database và import dữ liệu
-
-File `lego_shop.sql` **không tự tạo database**, nên phải tạo trước.
-
-**Bằng phpMyAdmin:**
-1. Vào `http://localhost/phpmyadmin`.
-2. **New** → tên database: `lego_shop`, collation: `utf8mb4_general_ci` → **Create**.
-3. Chọn database `lego_shop` → tab **Import** → chọn file `lego_shop.sql` trong thư mục dự án → **Import**.
-
-**Hoặc bằng dòng lệnh** (Command Prompt, đứng ở thư mục dự án):
-```bat
-C:\xampp\mysql\bin\mysql.exe -u root -e "CREATE DATABASE lego_shop CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci"
-C:\xampp\mysql\bin\mysql.exe -u root lego_shop < lego_shop.sql
+LoadModule rewrite_module modules/mod_rewrite.so
 ```
 
-> **Đã có database `lego_shop` từ phiên bản cũ** thì không import lại `lego_shop.sql`. Sao lưu database trước, sau đó chạy `lego_shop_update.sql` đúng một lần để cập nhật cấu trúc. Không chạy file update trên database đã có đủ bảng voucher, thanh toán và hoàn tiền.
+Đảm bảo cấu hình `<Directory ...>` cho thư mục `htdocs` có `AllowOverride All`, rồi restart Apache. Không cần sửa file `hosts` hoặc cấu hình VirtualHost.
 
-### Bước 4 – Tạo file `.env`
+### Bước 3: Tạo database và nạp dữ liệu
 
-Sao chép file mẫu:
-```bat
-copy .env.example .env
+1. Khởi động **MySQL** trong XAMPP.
+2. Mở `http://localhost/phpmyadmin`.
+3. Tạo database tên `lego_shop`, collation `utf8mb4_general_ci`.
+4. Chọn database vừa tạo → **Import** → chọn file `lego_shop.sql` ở thư mục gốc dự án → **Import**.
+
+Chỉ cần một file **`lego_shop.sql`**: file này chứa schema hiện tại và dữ liệu seed (tài khoản mẫu, sản phẩm, voucher, cấu hình shop). Import file này vào database rỗng để cài mới. Script có lệnh tạo lại bảng; không import lên database đang có dữ liệu cần giữ.
+
+### Bước 4: Cấu hình `.env`
+
+Tại thư mục gốc dự án, tạo file `.env` từ file mẫu:
+
+```powershell
+Copy-Item .env.example .env
 ```
-Mở `.env`, điền:
-- **`DB_USER` / `DB_PASS`:** XAMPP mặc định là `root` và mật khẩu rỗng, giữ nguyên nếu chưa đổi.
-- **`PAYMENT_WEBHOOK_KEY`:** tạo một chuỗi ngẫu nhiên bằng lệnh:
-  ```bat
-  C:\xampp\php\php.exe -r "echo bin2hex(random_bytes(24));"
-  ```
 
-Ý nghĩa từng biến xem [mục 4](#4-cấu-hình-env).
+Mở `.env` và kiểm tra:
 
-### Bước 5 – Mở website
+- XAMPP mặc định thường dùng `DB_HOST=localhost`, `DB_PORT=3306`, `DB_NAME=lego_shop`, `DB_USER=root`, `DB_PASS=`. Nếu MySQL có mật khẩu hoặc cổng khác, cập nhật cho đúng.
+- `APP_ENV=local` và `APP_DEBUG=true` phù hợp khi phát triển local. Không bật debug trên server thật.
+- `PAYMENT_WEBHOOK_KEY` có thể để trống khi chỉ chạy luồng giả lập thanh toán. Tạo key riêng nếu cần thử webhook.
 
-- **Trang khách:** http://lego.local/
-- **Trang quản trị:** http://lego.local/admin/login
+Không đưa `.env` hoặc thông tin đăng nhập thật lên Git.
 
-Mở được trang chủ và thấy danh sách sản phẩm là đã cài xong.
+### Bước 5: Mở ứng dụng
 
----
+- Trang khách hàng: <http://localhost/lego_shop_php/>
+- Đăng nhập quản trị: <http://localhost/lego_shop_php/admin/login>
+- phpMyAdmin: <http://localhost/phpmyadmin>
 
-## 3. Tài khoản và đường dẫn
+Tài khoản quản trị trong dữ liệu mẫu: `admin` / `123456`. Đổi mật khẩu này trước khi triển khai thật. Khách hàng có thể tự đăng ký tại `/account/register`.
 
-**Tài khoản quản trị mặc định:** `admin` / `123456`. Hãy đổi mật khẩu sau khi đăng nhập (Hồ sơ của tôi → đổi mật khẩu).
+## 3. Một số đường dẫn
 
-**Tài khoản khách:** tự đăng ký tại `/account/register`. Các tài khoản khách có sẵn trong dữ liệu mẫu không công bố mật khẩu.
-
-| Trang | Đường dẫn (sau `http://lego.local`) |
+| Chức năng | URL |
 |---|---|
-| Trang chủ / Sản phẩm | `/home`, `/product`, `/product/detail/<id>` |
-| Giỏ hàng / Thanh toán | `/cart`, `/checkout` |
-| Hồ sơ khách | `/profile/index`, `/profile/orders`, `/profile/vouchers`, `/profile/refunds` |
-| Đăng nhập admin | `/admin/login` |
-| Trang admin | `/admin/<trang>`, ví dụ `/admin/dashboard`, `/admin/order`, `/admin/product`, `/admin/voucher`, `/admin/refund`, `/admin/payment`, `/admin/setting` |
-| Webhook thanh toán | `/payment/webhook` (POST, dành cho SePay/Casso) |
+| Trang chủ | `/home` |
+| Danh sách sản phẩm | `/product` |
+| Chi tiết sản phẩm | `/product/detail/<id>` |
+| Giỏ hàng / thanh toán | `/cart`, `/checkout` |
+| Hồ sơ và đơn hàng | `/profile/index`, `/profile/orders` |
+| Đăng nhập quản trị | `/admin/login` |
+| Khu vực quản trị | `/admin/dashboard`, `/admin/product`, `/admin/order`, `/admin/setting` |
+| Webhook VietQR | `/payment/webhook` |
 
-Link admin kiểu cũ (`/adminorder`, `/adminproduct`…) vẫn dùng được, sẽ tự chuyển sang dạng `/admin/order`.
+Webhook nhận POST từ SePay/Casso. Trên máy local, ngân hàng không thể gọi trực tiếp vào máy; có thể bật chế độ giả lập ở **Admin → Cài đặt hệ thống** để thử luồng thanh toán. Muốn thử webhook thật cần đưa endpoint ra Internet qua HTTPS tunnel và dùng URL `/payment/webhook`.
 
----
+## 4. Chạy kiểm thử
 
-## 4. Cấu hình `.env`
-
-File `.env` nằm ở thư mục gốc dự án:
-- Chứa mật khẩu và key, **không commit lên git** (đã có trong `.gitignore`).
-- Bị chặn truy cập qua web.
-- Nội dung mẫu ở `.env.example`.
-
-| Biến | Mặc định | Ý nghĩa |
-|---|---|---|
-| `APP_ENV` | `local` | `local` hoặc `production` |
-| `APP_DEBUG` | `true` | `true`: hiện lỗi PHP ra màn hình (chỉ dùng khi phát triển) |
-| `DB_HOST` | `localhost` | Máy chủ MySQL |
-| `DB_PORT` | `3306` | Cổng MySQL |
-| `DB_NAME` | `lego_shop` | Tên database |
-| `DB_USER` | `root` | Tài khoản MySQL |
-| `DB_PASS` | *(rỗng)* | Mật khẩu MySQL |
-| `SESSION_IDLE_MINUTES` | `120` | Tự đăng xuất sau bao nhiêu phút không thao tác |
-| `PAYMENT_WEBHOOK_KEY` | *(phải tự tạo)* | API key để SePay/Casso gọi webhook thanh toán |
-
-Các cài đặt cửa hàng khác (tên shop, logo, tài khoản ngân hàng nhận tiền, thời gian hết hạn thanh toán, số ngày được trả hàng, chế độ giả lập thanh toán) chỉnh trong **Admin → Cài đặt hệ thống**.
-
----
-
-## 5. Thanh toán VietQR
-
-- Khách chọn **"Chuyển khoản qua mã VietQR"** khi đặt hàng. Hệ thống tạo mã QR đúng số tiền, nội dung `LEGO<mã đơn>`.
-- Khi ngân hàng báo có tiền (qua **SePay** hoặc **Casso** gọi `/payment/webhook`), đơn tự chuyển sang **Đã thanh toán**.
-- Đơn chưa thanh toán sau 30 phút (chỉnh được) sẽ tự hủy.
-- **Trên máy local** ngân hàng không gọi webhook vào được, nên dự án có **chế độ giả lập (sandbox)**: trang QR có nút "Giả lập thanh toán". Bật/tắt ở **Admin → Cài đặt hệ thống**.
-
-Hướng dẫn chi tiết cách test (nút giả lập, gửi webhook giả bằng curl, webhook thật qua ngrok): **[HUONG_DAN_SANDBOX.md](HUONG_DAN_SANDBOX.md)**.
-
----
-
-## 6. Chạy test
-
-Bộ test nằm ở `tests/run_tests.php`, viết bằng PHP thuần (38 test: tài khoản, giỏ hàng, đơn hàng, mã giảm giá, thanh toán, hoàn tiền, kiểm tra trang).
-
-```bat
-C:\xampp\php\php.exe tests\run_tests.php          :: chạy toàn bộ, xong tự xoá DB test
-C:\xampp\php\php.exe tests\run_tests.php --keep   :: giữ lại DB test để xem dữ liệu
+```powershell
+C:\xampp\php\php.exe tests\run_tests.php
 ```
 
-- **Không ảnh hưởng dữ liệu thật:** test chạy trên database riêng `lego_shop_test`, tạo mới từ `lego_shop.sql` mỗi lần.
-- **Cần bật MySQL.** Nhóm "HTTP smoke test" mặc định gọi `http://lego.local` và cần bật Apache; Apache tắt thì nhóm này được bỏ qua. Đặt `TEST_HTTP_BASE_URL` nếu dùng host khác.
-- **Khi đổi cấu trúc database**, nhớ xuất lại `lego_shop.sql` để test dùng đúng cấu trúc mới.
+Tuỳ chọn `--keep` giữ lại database kiểm thử để xem dữ liệu:
 
----
-
-## 7. Cấu trúc thư mục
-
-```plaintext
-lego_shop_php/
-├── app/
-│   ├── core/                 # App.php (định tuyến URL), Controller.php, Database.php, Env.php (đọc .env)
-│   ├── controllers/          # Xử lý request. Trang admin: Admin<Tên>Controller -> URL /admin/<tên>
-│   ├── models/               # Truy vấn database
-│   └── views/
-│       ├── user/             # Giao diện khách hàng
-│       ├── admin/            # Giao diện quản trị
-│       └── components/       # Header, footer, sidebar dùng chung
-├── public/
-│   └── assets/
-│       ├── css/              # admin_ui.css (style admin dùng chung), responsive.css (điện thoại)...
-│       ├── js/               # main.js, ui-dialog.js (hộp thoại thay alert/confirm)...
-│       ├── images/           # Ảnh sản phẩm, banner, ảnh tải lên
-│       └── vendor/fontawesome/  # Font Awesome 6.6.0 (icon, chạy offline)
-├── database/migrations/      # Script cập nhật database cho bản cài cũ
-├── tests/run_tests.php       # Bộ test
-├── index.php                 # Điểm vào: đọc .env, cấu hình session, khởi chạy App
-├── .htaccess                 # Rewrite URL về index.php + chặn truy cập file nhạy cảm
-├── .env.example              # Mẫu cấu hình (sao chép thành .env)
-└── lego_shop.sql             # Cấu trúc + dữ liệu mẫu
+```powershell
+C:\xampp\php\php.exe tests\run_tests.php --keep
 ```
 
-**Luồng xử lý một request:**
-- `/admin/order/detail/5` → `.htaccess` chuyển về `index.php?url=admin/order/detail/5` → `App.php` gọi `AdminOrderController::detail(5)`.
-- `/checkout/payment` → `CheckoutController::payment()`.
+Test cần MySQL đang chạy và tạo lại database riêng `lego_shop_test` từ `lego_shop.sql`; **database cùng tên sẽ bị xóa và tạo lại**. Không dùng tên database thật cho biến `TEST_DB` trong test. Nhóm HTTP smoke test cần Apache và mặc định gọi `http://localhost/lego_shop_php`; nếu thư mục hoặc host khác, đặt `TEST_HTTP_BASE_URL` trước khi chạy.
 
----
+## 5. Cấu trúc chính
 
-## 8. Xử lý sự cố
+```text
+app/
+  core/                 MVC, định tuyến, cấu hình môi trường và database
+  controllers/          Xử lý request
+  models/               Truy vấn và xử lý dữ liệu
+  views/                Giao diện khách hàng, quản trị và components
+database/migrations/    Lịch sử các thay đổi database
+public/assets/          CSS, JavaScript, hình ảnh và thư viện giao diện
+tests/run_tests.php     Bộ kiểm thử
+index.php               Điểm vào ứng dụng
+.htaccess               Rewrite URL và chặn truy cập file nhạy cảm
+.env.example            Mẫu cấu hình local
+lego_shop.sql           Schema và dữ liệu mẫu
+```
 
-| Hiện tượng | Cách xử lý |
+## 6. Xử lý sự cố
+
+| Hiện tượng | Cách kiểm tra |
 |---|---|
-| Mọi trang trừ trang chủ đều **404 Not Found** | Kiểm tra VirtualHost có `DocumentRoot` trỏ tới thư mục dự án, `mod_rewrite` được bật và thư mục có `AllowOverride All`. Restart Apache |
-| **"Hệ thống đang bảo trì"** hoặc **"Lỗi kết nối CSDL"** | MySQL chưa Start, hoặc thông tin `DB_*` trong `.env` sai, hoặc chưa tạo/import database `lego_shop` |
-| Chữ tiếng Việt bị lỗi font trong dữ liệu | Database phải dùng `utf8mb4_general_ci`. Xoá database, tạo lại đúng collation rồi import lại |
-| Không hiện icon | Kiểm tra mở được `http://lego.local/public/assets/vendor/fontawesome/css/all.min.css`. Tải lại trang bằng Ctrl+F5 |
-| Bị đăng xuất liên tục | Tăng `SESSION_IDLE_MINUTES` trong `.env` |
-| Upload ảnh báo lỗi | Chỉ nhận JPG/PNG/WEBP/GIF, tối đa 2MB (ảnh minh chứng hoàn tiền: 5MB) |
-| Webhook trả **401** | API key gửi lên khác `PAYMENT_WEBHOOK_KEY` trong `.env` |
-| Mở `.env`, `.sql`, `.md`, thư mục `app/`… qua trình duyệt bị **403** | Bình thường, đã chặn có chủ đích để bảo mật |
+| `/product` hoặc trang khác báo 404 | Kiểm tra URL có tiền tố `/lego_shop_php/`, `mod_rewrite` được bật và `AllowOverride All` được cấu hình; khởi động lại Apache. |
+| Link hoặc CSS/ảnh bị trỏ sai | Đảm bảo ứng dụng truy cập qua thư mục dự án dưới `htdocs`, và `index.php` cùng `.htaccess` nằm ở thư mục đó. |
+| Lỗi kết nối database | Khởi động MySQL; kiểm tra `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS` trong `.env`; xác nhận đã import schema vào `lego_shop`. |
+| Không mở được website | Kiểm tra Apache đang chạy và thư mục dự án nằm dưới `htdocs`. |
+| Không hiện icon | Kiểm tra truy cập được `http://localhost/lego_shop_php/public/assets/vendor/fontawesome/css/all.min.css`, rồi tải lại trang bằng Ctrl+F5. |
+| Webhook trả 401 | Kiểm tra API key cấu hình ở phía gửi webhook khớp `PAYMENT_WEBHOOK_KEY`. |
 
----
+## 7. Triển khai server thật
 
-## 9. Đưa lên server thật
+- Ứng dụng hỗ trợ cả document root và thư mục con; khi triển khai, giữ nguyên `.htaccess` và kiểm tra URL base sau proxy/reverse proxy.
+- Dùng HTTPS, `APP_ENV=production`, `APP_DEBUG=false` và tài khoản database riêng; không dùng `root`.
+- Tạo webhook key mới, cấu hình đúng key ở SePay/Casso và giữ bí mật file `.env`.
+- Đổi mật khẩu admin, kiểm tra tài khoản nhận tiền và tắt chế độ giả lập thanh toán.
+- Nginx không đọc `.htaccess`; cần cấu hình rewrite và PHP-FPM tương đương.
 
-- [ ] Trong `.env`: `APP_ENV=production`, `APP_DEBUG=false`.
-- [ ] Tạo tài khoản MySQL riêng (không dùng `root`), điền vào `DB_USER` / `DB_PASS`.
-- [ ] Tạo `PAYMENT_WEBHOOK_KEY` mới và cấu hình cùng key đó bên SePay/Casso.
-- [ ] Dùng **HTTPS** (cookie đăng nhập tự bật cờ Secure khi chạy HTTPS).
-- [ ] Đổi mật khẩu tài khoản `admin`.
-- [ ] **Tắt** "Chế độ giả lập thanh toán" trong Admin → Cài đặt hệ thống.
-- [ ] Nhập đúng tài khoản ngân hàng nhận tiền và quét thử QR mẫu trong trang Cài đặt.
-- [ ] Đặt thư mục dự án làm document root của domain; URL ứng dụng bắt đầu trực tiếp từ `/`.
-- [ ] Với Nginx, cấu hình FastCGI và rewrite tương đương; Nginx không đọc `.htaccess`.
-
----
-
-## 10. Tài liệu khác
-
-- **[TONG_HOP_THAY_DOI.md](TONG_HOP_THAY_DOI.md):** tổng hợp toàn bộ thay đổi:
-  - database, tính năng mới (mã giảm giá, VietQR, hoàn tiền), trang admin;
-  - giao diện & responsive;
-  - bảo mật (mục 12, gồm các vấn đề còn tồn tại).
-- **[HUONG_DAN_SANDBOX.md](HUONG_DAN_SANDBOX.md):** hướng dẫn test thanh toán VietQR trên máy local.
+Các thông tin môi trường được cấu hình trong `.env`; cài đặt cửa hàng và chế độ giả lập thanh toán được quản lý trong trang quản trị.

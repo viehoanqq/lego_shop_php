@@ -563,7 +563,7 @@ test('QR hoàn tiền tạo đúng mã ngân hàng của khách', function () {
 // -----------------------------------------------------------------------------
 section('7. HTTP smoke test (cần Apache, chỉ gửi GET)');
 // -----------------------------------------------------------------------------
-$BASE = rtrim(getenv('TEST_HTTP_BASE_URL') ?: 'http://lego.local', '/');
+$BASE = rtrim(getenv('TEST_HTTP_BASE_URL') ?: 'http://localhost/lego_shop_php', '/');
 $http = function ($path, $method = 'GET', $headers = []) use ($BASE) {
     $ctx = stream_context_create(['http' => ['method' => $method, 'header' => implode("\r\n", $headers), 'ignore_errors' => true, 'timeout' => 10, 'follow_location' => 0]]);
     $body = @file_get_contents($BASE . $path, false, $ctx);

@@ -1,7 +1,8 @@
 <?php
 date_default_timezone_set('Asia/Ho_Chi_Minh');
 
-require_once 'app/core/Env.php';
+require_once __DIR__ . '/app/core/Env.php';
+require_once __DIR__ . '/app/core/Url.php';
 Env::load(__DIR__ . '/.env');
 
 // Chỉ hiện lỗi PHP ra màn hình khi APP_DEBUG=true (tránh lộ đường dẫn, câu SQL khi chạy thật)
@@ -17,7 +18,7 @@ ini_set('session.use_strict_mode', '1');
 ini_set('session.gc_maxlifetime', (string)($idle_minutes * 60));
 session_set_cookie_params([
     'lifetime' => 0,                 // cookie mất khi đóng trình duyệt
-    'path'     => '/',
+    'path'     => app_base_path() . '/',
     'httponly' => true,
     'samesite' => 'Lax',
     'secure'   => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
@@ -31,8 +32,8 @@ if (isset($_SESSION['last_activity']) && time() - $_SESSION['last_activity'] > $
 }
 $_SESSION['last_activity'] = time();
 
-require_once 'app/core/App.php';
-require_once 'app/core/Controller.php';
-require_once 'app/core/Database.php';
+require_once __DIR__ . '/app/core/App.php';
+require_once __DIR__ . '/app/core/Controller.php';
+require_once __DIR__ . '/app/core/Database.php';
 
 $app = new App();

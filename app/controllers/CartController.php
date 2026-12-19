@@ -42,7 +42,7 @@ class CartController extends Controller {
     // Trang chủ Giỏ hàng 
     public function index() {
         if (!isset($_SESSION['user_id'])) {
-            header("Location: /account/login");
+            header('Location: ' . app_url("account/login"));
             exit;
         }
 

@@ -44,8 +44,8 @@
     <div class="footer-body">
         <div class="footer-subscribe">
             <div class="logo">
-                <a href="/home">
-                    <img src="/public/assets/images/<?= htmlspecialchars($logo_url) ?>" alt="<?= htmlspecialchars($shop_name) ?>" />
+                <a href="home">
+                    <img src="public/assets/images/<?= htmlspecialchars($logo_url) ?>" alt="<?= htmlspecialchars($shop_name) ?>" />
                 </a>
             </div>
             <div class="subscribe-box">
@@ -86,13 +86,13 @@
             <div class="footer-links">
                 <h4>Điều khoản & Chính sách</h4>
                 <ul>
-                    <li><a href="#">Chính sách giao hàng</a></li>
-                    <li><a href="#">Chính sách bảo mật</a></li>
-                    <li><a href="#">Chính sách bảo hành & đổi trả</a></li>
-                    <li><a href="#">Chính sách thanh toán</a></li>
-                    <li><a href="#">Điều kiện & Điều khoản thành viên</a></li>
-                    <li><a href="#">Chính sách trả góp</a></li>
-                    <li><a href="#">Hệ thống cửa hàng</a></li>
+                    <li><a href="<?= htmlspecialchars(app_current_path(), ENT_QUOTES, 'UTF-8') ?>#">Chính sách giao hàng</a></li>
+                    <li><a href="<?= htmlspecialchars(app_current_path(), ENT_QUOTES, 'UTF-8') ?>#">Chính sách bảo mật</a></li>
+                    <li><a href="<?= htmlspecialchars(app_current_path(), ENT_QUOTES, 'UTF-8') ?>#">Chính sách bảo hành & đổi trả</a></li>
+                    <li><a href="<?= htmlspecialchars(app_current_path(), ENT_QUOTES, 'UTF-8') ?>#">Chính sách thanh toán</a></li>
+                    <li><a href="<?= htmlspecialchars(app_current_path(), ENT_QUOTES, 'UTF-8') ?>#">Điều kiện & Điều khoản thành viên</a></li>
+                    <li><a href="<?= htmlspecialchars(app_current_path(), ENT_QUOTES, 'UTF-8') ?>#">Chính sách trả góp</a></li>
+                    <li><a href="<?= htmlspecialchars(app_current_path(), ENT_QUOTES, 'UTF-8') ?>#">Hệ thống cửa hàng</a></li>
                 </ul>
             </div>
         </div>

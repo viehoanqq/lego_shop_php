@@ -12,7 +12,7 @@ class App {
             if ($_SERVER['REQUEST_METHOD'] === 'GET') {
                 $query = $_GET;
                 unset($query['url']);
-                $target = '/admin/' . strtolower($m[1]) . (count($url) > 1 ? '/' . implode('/', array_slice($url, 1)) : '');
+                $target = app_url('admin/' . strtolower($m[1]) . (count($url) > 1 ? '/' . implode('/', array_slice($url, 1)) : ''));
                 header('Location: ' . $target . ($query ? '?' . http_build_query($query) : ''), true, 301);
                 exit;
             }
@@ -25,7 +25,7 @@ class App {
                 // /admin/order/detail/5 -> AdminOrderController::detail(5)
                 $this->controller = 'Admin' . ucfirst(strtolower($url[1])) . 'Controller';
                 $url = array_slice($url, 2);
-            } elseif (file_exists('app/controllers/' . ucfirst($url[0]) . 'Controller.php')) {
+            } elseif (file_exists(__DIR__ . '/../controllers/' . ucfirst($url[0]) . 'Controller.php')) {
                 // /checkout/payment -> CheckoutController::payment
                 // /admin/login      -> AdminController::login (không có AdminLoginController)
                 $this->controller = ucfirst($url[0]) . 'Controller';
@@ -34,7 +34,7 @@ class App {
         }
 
         // Kiểm tra lại đường dẫn file trước khi require
-        $fullPath = 'app/controllers/' . $this->controller . '.php';
+        $fullPath = __DIR__ . '/../controllers/' . $this->controller . '.php';
         if(file_exists($fullPath)){
             require_once $fullPath;
         } else {
@@ -59,7 +59,7 @@ class App {
     }
 
     private function adminControllerExists($name) {
-        return preg_match('/^[a-z]+$/i', $name) && file_exists('app/controllers/Admin' . ucfirst(strtolower($name)) . 'Controller.php');
+        return preg_match('/^[a-z]+$/i', $name) && file_exists(__DIR__ . '/../controllers/Admin' . ucfirst(strtolower($name)) . 'Controller.php');
     }
 
     public function parseUrl() {

@@ -7,7 +7,7 @@ class AdminPaymentController extends Controller {
     public function __construct() {
         if (session_status() === PHP_SESSION_NONE) session_start();
         if (!isset($_SESSION['admin_id'])) {
-            header("Location: /admin/login"); exit;
+            header('Location: ' . app_url("admin/login")); exit;
         }
     }
 

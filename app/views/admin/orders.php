@@ -95,7 +95,7 @@
     
 </div>
 
-<form method="GET" action="/admin/order" class="filter-bar" id="filterForm">
+<form method="GET" action="admin/order" class="filter-bar" id="filterForm">
     <div class="filter-group" style="flex: 2;">
         <label><i class="fa-solid fa-magnifying-glass"></i> Tìm kiếm nhanh</label>
         <div class="search-wrapper">
@@ -141,7 +141,7 @@
 
     <div class="filter-group" style="flex: 0; min-width: auto; flex-direction: row; gap: 8px;">
         <button type="submit" class="btn-submit-filter" title="Lọc theo ngày"><i class="fa-solid fa-filter"></i> Lọc</button>
-        <a href="/admin/order" class="btn-reset" title="Xóa tất cả bộ lọc"><i class="fa-solid fa-rotate-right"></i></a>
+        <a href="admin/order" class="btn-reset" title="Xóa tất cả bộ lọc"><i class="fa-solid fa-rotate-right"></i></a>
     </div>
 </form>
 
@@ -218,7 +218,7 @@ $payment_map = [
                     ?>
                     <tr>
                         <td style="text-align: center;">
-                            <a href="/admin/order/detail/<?= $item['id'] ?>" style="background: #f1f5f9; color: #3182ce; padding: 5px 10px; border-radius: 6px; font-weight: 800; font-family: monospace; border: 1px solid #e2e8f0; text-decoration: none; display: inline-block; transition: 0.2s;">
+                            <a href="admin/order/detail/<?= $item['id'] ?>" style="background: #f1f5f9; color: #3182ce; padding: 5px 10px; border-radius: 6px; font-weight: 800; font-family: monospace; border: 1px solid #e2e8f0; text-decoration: none; display: inline-block; transition: 0.2s;">
                                 #<?= $item['id'] ?>
                             </a>
                         </td>
@@ -253,7 +253,7 @@ $payment_map = [
                         </td>
                         
                         <td style="text-align: center;">
-                            <a href="/admin/order/detail/<?= $item['id'] ?>" class="btn-action" title="Xem chi tiết đơn hàng này">
+                            <a href="admin/order/detail/<?= $item['id'] ?>" class="btn-action" title="Xem chi tiết đơn hàng này">
                                 <i class="fa-solid fa-eye"></i> Chi tiết
                             </a>
                         </td>
@@ -286,7 +286,7 @@ $payment_map = [
         if (!empty($filters['sort'])) $query_params['sort'] = $filters['sort'];
         
         $base_query = http_build_query($query_params);
-        $url_prefix = "/admin/order?" . (!empty($base_query) ? $base_query . "&" : "");
+        $url_prefix = app_url('admin/order') . "?" . (!empty($base_query) ? $base_query . "&" : "");
     ?>
     
     <div class="pagination">

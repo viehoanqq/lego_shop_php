@@ -105,7 +105,7 @@ $session_error = get_flash_message('error');
     
     <div class="header">
         <div class="header-left-group" style="flex: 1; display: flex; flex-direction: column;">
-            <form action="/admin/category" method="GET" class="filter-form">
+            <form action="admin/category" method="GET" class="filter-form">
                 <div class="search-wrapper">
                     <i class="fa-solid fa-magnifying-glass"></i>
                     <input type="text" name="keyword" class="form-control" placeholder="Nhập tên danh mục cần tìm..." value="<?= htmlspecialchars($filters['keyword'] ?? '') ?>">
@@ -119,7 +119,7 @@ $session_error = get_flash_message('error');
                 </select>
             </form>
         </div>
-        <a href="/admin/category/add" class="btn-add-sync"><i class="fa-solid fa-plus"></i> Thêm danh mục</a>
+        <a href="admin/category/add" class="btn-add-sync"><i class="fa-solid fa-plus"></i> Thêm danh mục</a>
     </div>
 
     <div class="category-grid">
@@ -133,7 +133,7 @@ $session_error = get_flash_message('error');
                     $grayscale = $is_hidden ? 'grayscale(1)' : ($is_locked ? 'grayscale(0.5)' : 'none');
                 ?>
                 <div class="card-cat" style="cursor: pointer; opacity: <?= $opacity ?>; background: <?= $bg ?>;" 
-                     onclick="window.location.href='/admin/category/edit/<?= $cat['id'] ?>'">
+                     onclick="window.location.href='<?= app_url('admin/category/edit/' . (int)$cat['id']) ?>'">
                     
                     <div class="cat-img-wrapper">
                         <?php if($is_hidden): ?>
@@ -146,7 +146,7 @@ $session_error = get_flash_message('error');
                             </span>
                         <?php endif; ?>
 
-                        <img src="/public/assets/images/<?= !empty($cat['image_url']) ? $cat['image_url'] : 'default.jpg' ?>"
+                        <img src="public/assets/images/<?= !empty($cat['image_url']) ? $cat['image_url'] : 'default.jpg' ?>"
                              class="cat-img" style="filter: <?= $grayscale ?>;"
                              onerror="this.src='https://placehold.co/300x180?text=LEGO'">
                     </div>
@@ -159,18 +159,18 @@ $session_error = get_flash_message('error');
                             <span style="font-size: 12px; color: #94a3b8; font-weight: 600;">ID: #CAT-<?= $cat['id'] ?></span>
                             
                             <div style="display: flex; gap: 5px;">
-                                <a href="/admin/category/edit/<?= $cat['id'] ?>" class="btn-edit" style="color: #3182ce;" title="Chỉnh sửa"><i class="fa-solid fa-pen-to-square"></i></a>
+                                <a href="admin/category/edit/<?= $cat['id'] ?>" class="btn-edit" style="color: #3182ce;" title="Chỉnh sửa"><i class="fa-solid fa-pen-to-square"></i></a>
 
                                 <?php if($is_hidden): ?>
-                                    <a href="/admin/category/restore/<?= $cat['id'] ?>" class="btn-action-icon" style="color: #38a169;" title="Khôi phục danh mục" data-confirm="Bạn muốn khôi phục danh mục này?"><i class="fa-solid fa-rotate-left"></i></a>
+                                    <a href="admin/category/restore/<?= $cat['id'] ?>" class="btn-action-icon" style="color: #38a169;" title="Khôi phục danh mục" data-confirm="Bạn muốn khôi phục danh mục này?"><i class="fa-solid fa-rotate-left"></i></a>
                                 <?php else: ?>
                                     <?php if($is_locked): ?>
-                                        <a href="/admin/category/unlock/<?= $cat['id'] ?>" class="btn-action-icon" style="color: #38a169;" title="Mở khóa"><i class="fa-solid fa-lock-open"></i></a>
+                                        <a href="admin/category/unlock/<?= $cat['id'] ?>" class="btn-action-icon" style="color: #38a169;" title="Mở khóa"><i class="fa-solid fa-lock-open"></i></a>
                                     <?php else: ?>
-                                        <a href="/admin/category/lock/<?= $cat['id'] ?>" class="btn-action-icon" style="color: #dd6b20;" title="Khóa danh mục" data-confirm="Khóa danh mục này sẽ TẠM ẨN tất cả sản phẩm bên trong?"><i class="fa-solid fa-lock"></i></a>
+                                        <a href="admin/category/lock/<?= $cat['id'] ?>" class="btn-action-icon" style="color: #dd6b20;" title="Khóa danh mục" data-confirm="Khóa danh mục này sẽ TẠM ẨN tất cả sản phẩm bên trong?"><i class="fa-solid fa-lock"></i></a>
                                     <?php endif; ?>
                                     
-                                    <a href="/admin/category/delete/<?= $cat['id'] ?>" class="btn-action-icon" style="color: #e53e3e;" title="Xóa" data-confirm="Bạn có chắc muốn xóa/ẩn danh mục này khỏi hệ thống?"><i class="fa-solid fa-trash"></i></a>
+                                    <a href="admin/category/delete/<?= $cat['id'] ?>" class="btn-action-icon" style="color: #e53e3e;" title="Xóa" data-confirm="Bạn có chắc muốn xóa/ẩn danh mục này khỏi hệ thống?"><i class="fa-solid fa-trash"></i></a>
                                 <?php endif; ?>
                             </div>
                         </div>
@@ -187,15 +187,15 @@ $session_error = get_flash_message('error');
 
     <?php if (isset($totalPages) && $totalPages > 1): ?>
         <div class="pagination">
-            <a href="?keyword=<?= urlencode($filters['keyword']) ?>&status=<?= $filters['status'] ?>&page=<?= $currentPage - 1 ?>" 
+            <a href="<?= htmlspecialchars(app_current_path(), ENT_QUOTES, 'UTF-8') ?>?keyword=<?= urlencode($filters['keyword']) ?>&status=<?= $filters['status'] ?>&page=<?= $currentPage - 1 ?>"
                class="page-link <?= ($currentPage <= 1) ? 'disabled' : '' ?>"><i class="fa-solid fa-chevron-left"></i></a>
 
             <?php for ($i = 1; $i <= $totalPages; $i++): ?>
-                <a href="?keyword=<?= urlencode($filters['keyword']) ?>&status=<?= $filters['status'] ?>&page=<?= $i ?>" 
+                <a href="<?= htmlspecialchars(app_current_path(), ENT_QUOTES, 'UTF-8') ?>?keyword=<?= urlencode($filters['keyword']) ?>&status=<?= $filters['status'] ?>&page=<?= $i ?>"
                    class="page-link <?= ($currentPage == $i) ? 'active' : '' ?>"><?= $i ?></a>
             <?php endfor; ?>
 
-            <a href="?keyword=<?= urlencode($filters['keyword']) ?>&status=<?= $filters['status'] ?>&page=<?= $currentPage + 1 ?>" 
+            <a href="<?= htmlspecialchars(app_current_path(), ENT_QUOTES, 'UTF-8') ?>?keyword=<?= urlencode($filters['keyword']) ?>&status=<?= $filters['status'] ?>&page=<?= $currentPage + 1 ?>"
                class="page-link <?= ($currentPage >= $totalPages) ? 'disabled' : '' ?>"><i class="fa-solid fa-chevron-right"></i></a>
         </div>
     <?php endif; ?>
@@ -208,7 +208,7 @@ $session_error = get_flash_message('error');
             <?= isset($category) ? 'Chỉnh sửa Danh mục: <span style="color:#dd6b20;">'.htmlspecialchars($category['name']).'</span>' : 'Thêm Danh mục mới' ?>
         </h3>
         
-        <form id="categoryForm" action="<?= isset($category) ? '/admin/category/update/'.$category['id'] : '/admin/category/store' ?>" method="POST" enctype="multipart/form-data">
+        <form id="categoryForm" action="<?= isset($category) ? app_url('admin/category/update/'.$category['id']) : app_url('admin/category/store') ?>" method="POST" enctype="multipart/form-data">
             <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px;">
                 <div>
                     <div class="form-group">
@@ -233,7 +233,7 @@ $session_error = get_flash_message('error');
                             <?php if(isset($category['image_url']) && !empty($category['image_url'])): ?>
                                 <div style="margin-top: 10px;">
                                     <p style="font-size: 13px; color: #64748b; margin-bottom: 5px;">Ảnh hiện tại:</p>
-                                    <img src="/public/assets/images/<?= htmlspecialchars((string)($category['image_url'])) ?>" style="max-width: 100%; height: 120px; object-fit: contain; border-radius: 8px; border: 1px solid #e2e8f0; background: #fff; padding: 5px;">
+                                    <img src="public/assets/images/<?= htmlspecialchars((string)($category['image_url'])) ?>" style="max-width: 100%; height: 120px; object-fit: contain; border-radius: 8px; border: 1px solid #e2e8f0; background: #fff; padding: 5px;">
                                 </div>
                             <?php else: ?>
                                 <i class="fa-solid fa-image" style="font-size: 40px; color: #cbd5e1; margin-top: 10px;"></i>
@@ -245,7 +245,7 @@ $session_error = get_flash_message('error');
 
             <div style="margin-top: 10px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
                 <button type="submit" class="btn-submit"><i class="fa-solid fa-floppy-disk" style="margin-right: 8px;"></i> XÁC NHẬN LƯU</button>
-                <a href="/admin/category" class="btn-cancel-link">Hủy bỏ</a>
+                <a href="admin/category" class="btn-cancel-link">Hủy bỏ</a>
             </div>
         </form>
     </div>

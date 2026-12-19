@@ -11,7 +11,7 @@ class PaymentController extends Controller {
     }
 
     public function index() {
-        header("Location: /home");
+        header('Location: ' . app_url("home"));
         exit;
     }
 

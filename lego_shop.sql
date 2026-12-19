@@ -3,6 +3,8 @@
 -- Host: localhost    Database: lego_shop
 -- ------------------------------------------------------
 -- Server version	10.4.32-MariaDB
+-- Canonical install file: current schema plus sample seed data.
+-- Import only into an empty database; this dump drops existing tables.
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;

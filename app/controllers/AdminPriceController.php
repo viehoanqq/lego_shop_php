@@ -4,7 +4,7 @@ class AdminpriceController extends Controller {
 
     public function __construct() {
         if (!isset($_SESSION['admin_id'])) { 
-            header("Location: /admin/login");
+            header('Location: ' . app_url("admin/login"));
             exit; 
         }
     }
@@ -73,7 +73,7 @@ class AdminpriceController extends Controller {
         
         $product = $productModel->getProductFullDetail($id);
         if (!$product) {
-            header("Location: /admin/price?error=notfound");
+            header('Location: ' . app_url("admin/price?error=notfound"));
             exit;
         }
 
@@ -91,7 +91,7 @@ class AdminpriceController extends Controller {
         $receipt = $importModel->getImportById($id);
         // Chặn nếu không phải bản nháp
         if (!$receipt || $receipt['status'] !== 'draft') {
-            header("Location: /admin/import");
+            header('Location: ' . app_url("admin/import"));
             exit;
         }
 

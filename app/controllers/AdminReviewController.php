@@ -5,7 +5,7 @@ class AdminReviewController extends Controller {
     public function __construct() {
         if (session_status() === PHP_SESSION_NONE) { session_start(); }
         if (!isset($_SESSION['admin_id'])) { 
-            header("Location: /admin/login");
+            header('Location: ' . app_url("admin/login"));
             exit; 
         }
         $this->reviewModel = $this->model('ReviewModel');

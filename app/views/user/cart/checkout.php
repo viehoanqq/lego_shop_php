@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="/public/assets/css/cart.css?v=<?= time() ?>">
+<link rel="stylesheet" href="public/assets/css/cart.css?v=<?= time() ?>">
 <style>
 
     .voucher-box { border-top: 2px solid #f1f1f1; padding-top: 18px; margin-top: 10px; margin-bottom: 15px; }
@@ -29,7 +29,7 @@
             <h2>Thanh toán đơn hàng</h2>
         </div>
 
-        <form action="/checkout/process" method="POST" id="checkoutForm">
+        <form action="checkout/process" method="POST" id="checkoutForm">
             <div class="checkout-layout">
                 
                 <div class="checkout-left">
@@ -116,7 +116,7 @@
                             </label>
                         </div>
                         <div class="back-to-cart-wrapper">
-                            <a href="/cart" class="btn-back-red">
+                            <a href="cart" class="btn-back-red">
                                 <i class="fa-solid fa-arrow-left"></i> Quay lại giỏ hàng
                             </a>
                         </div>
@@ -131,7 +131,7 @@
                                 $img = !empty($item['main_image']) ? $item['main_image'] : 'default-lego.jpg';
                             ?>
                                 <div class="order-summary-item">
-                                    <img src="/public/assets/images/<?= $img ?>" alt="">
+                                    <img src="public/assets/images/<?= $img ?>" alt="">
                                     <div class="order-item-info">
                                         <div class="order-item-name"><?= htmlspecialchars($item['name']) ?></div>
                                         <div class="order-item-qty">x<?= $item['quantity'] ?></div> </div>
@@ -262,7 +262,7 @@
 
         const btn = document.getElementById('btnApplyVoucher');
         btn.disabled = true;
-        fetch('/checkout/applyVoucher', {
+        fetch(window.appUrl('checkout/applyVoucher'), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ code })
@@ -282,7 +282,7 @@
     }
 
     function removeVoucher() {
-        fetch('/checkout/removeVoucher', { method: 'POST' })
+        fetch(window.appUrl('checkout/removeVoucher'), { method: 'POST' })
         .then(res => res.json())
         .then(data => {
             document.getElementById('voucherCode').value = '';
@@ -315,7 +315,7 @@
         street: street
     };
 
-    fetch('/profile/addAddressAjax', {
+    fetch(window.appUrl('profile/addAddressAjax'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)

@@ -4,7 +4,7 @@ class AdminSettingController extends Controller {
     public function __construct() {
         if (session_status() === PHP_SESSION_NONE) { session_start(); }
         if (!isset($_SESSION['admin_id'])) { 
-            header("Location: /admin/login");
+            header('Location: ' . app_url("admin/login"));
             exit; 
         }
     }
@@ -30,9 +30,9 @@ class AdminSettingController extends Controller {
             }
 
             if ($settingModel->updateSettings($_POST, $logo_name)) {
-                header("Location: /admin/setting?msg=success");
+                header('Location: ' . app_url("admin/setting?msg=success"));
             } else {
-                header("Location: /admin/setting?error=1");
+                header('Location: ' . app_url("admin/setting?error=1"));
             }
             exit;
         }

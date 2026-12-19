@@ -63,17 +63,17 @@ function applySort(sortValue) {
             <?php if ($total_pages > 1): ?>
                 <div class="pagination-container" style="display: flex; justify-content: center; gap: 10px; margin-top: 40px;">
                     
-                    <a href="?<?= http_build_query(array_merge($_GET, ['page' => max(1, $current_page - 1)])) ?>" 
+                    <a href="<?= htmlspecialchars(app_current_path(), ENT_QUOTES, 'UTF-8') ?>?<?= http_build_query(array_merge($_GET, ['page' => max(1, $current_page - 1)])) ?>"
                        class="page-link <?= ($current_page == 1) ? 'disabled' : '' ?>">&laquo;</a>
 
                     <?php for ($i = 1; $i <= $total_pages; $i++): ?>
-                        <a href="?<?= http_build_query(array_merge($_GET, ['page' => $i])) ?>" 
+                        <a href="<?= htmlspecialchars(app_current_path(), ENT_QUOTES, 'UTF-8') ?>?<?= http_build_query(array_merge($_GET, ['page' => $i])) ?>"
                            class="page-link <?= ($current_page == $i) ? 'active' : '' ?>">
                            <?= $i ?>
                         </a>
                     <?php endfor; ?>
 
-                    <a href="?<?= http_build_query(array_merge($_GET, ['page' => min($total_pages, $current_page + 1)])) ?>" 
+                    <a href="<?= htmlspecialchars(app_current_path(), ENT_QUOTES, 'UTF-8') ?>?<?= http_build_query(array_merge($_GET, ['page' => min($total_pages, $current_page + 1)])) ?>"
                        class="page-link <?= ($current_page == $total_pages) ? 'disabled' : '' ?>">&raquo;</a>
                     
                 </div>

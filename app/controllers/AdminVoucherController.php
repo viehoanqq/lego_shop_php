@@ -8,7 +8,7 @@ class AdminVoucherController extends Controller {
     public function __construct() {
         if (session_status() === PHP_SESSION_NONE) session_start();
         if (!isset($_SESSION['admin_id'])) {
-            header("Location: /admin/login"); exit;
+            header('Location: ' . app_url("admin/login")); exit;
         }
         $this->voucherModel = $this->model('VoucherModel');
     }
@@ -58,7 +58,7 @@ class AdminVoucherController extends Controller {
 
     public function edit($id = 0) {
         $voucher = $this->voucherModel->getById((int)$id);
-        if (!$voucher) { header('Location: /admin/voucher'); exit; }
+        if (!$voucher) { header('Location: ' . app_url('admin/voucher')); exit; }
         $this->showForm($voucher);
     }
 
@@ -110,25 +110,25 @@ class AdminVoucherController extends Controller {
     }
 
     public function store() {
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: /admin/voucher'); exit; }
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: ' . app_url('admin/voucher')); exit; }
         [$data, $error] = $this->readForm();
         if ($error) {
             $_SESSION['voucher_old'] = $data;
             set_flash_message('error', $error);
-            header('Location: /admin/voucher/add'); exit;
+            header('Location: ' . app_url('admin/voucher/add')); exit;
         }
         if ($this->voucherModel->insert($data)) {
             set_flash_message('msg', 'Đã thêm mã ' . $data['code']);
         } else {
             set_flash_message('error', 'Lỗi hệ thống, không thể thêm mã!');
         }
-        header('Location: /admin/voucher'); exit;
+        header('Location: ' . app_url('admin/voucher')); exit;
     }
 
     public function update($id = 0) {
         $id = (int)$id;
         $voucher = $this->voucherModel->getById($id);
-        if (!$voucher || $_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: /admin/voucher'); exit; }
+        if (!$voucher || $_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: ' . app_url('admin/voucher')); exit; }
 
         [$data, $error] = $this->readForm($id);
         // Đã có người dùng thì không cho đổi mã/kiểu giảm để lịch sử đơn hàng còn đúng nghĩa
@@ -141,7 +141,7 @@ class AdminVoucherController extends Controller {
         if ($error) {
             $_SESSION['voucher_old'] = $data;
             set_flash_message('error', $error);
-            header('Location: /admin/voucher/edit/' . $id); exit;
+            header('Location: ' . app_url('admin/voucher/edit/') . $id); exit;
         }
 
         if ($this->voucherModel->update($id, $data)) {
@@ -149,14 +149,14 @@ class AdminVoucherController extends Controller {
         } else {
             set_flash_message('error', 'Lỗi hệ thống, không thể cập nhật!');
         }
-        header('Location: /admin/voucher'); exit;
+        header('Location: ' . app_url('admin/voucher')); exit;
     }
 
     public function toggle($id = 0) {
         if ($this->voucherModel->toggleStatus((int)$id)) {
             set_flash_message('msg', 'Đã đổi trạng thái mã giảm giá');
         }
-        header('Location: /admin/voucher'); exit;
+        header('Location: ' . app_url('admin/voucher')); exit;
     }
 
     public function delete($id = 0) {
@@ -169,6 +169,6 @@ class AdminVoucherController extends Controller {
         } else {
             set_flash_message('error', 'Không thể xóa mã giảm giá!');
         }
-        header('Location: /admin/voucher'); exit;
+        header('Location: ' . app_url('admin/voucher')); exit;
     }
 }

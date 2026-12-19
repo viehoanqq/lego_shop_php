@@ -3,8 +3,7 @@ RewriteEngine On
 # Giữ lại header Authorization cho webhook thanh toán (SePay gửi "Authorization: Apikey ...")
 RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
-# Ứng dụng được phục vụ từ document root
-RewriteBase /
+# Dùng đường dẫn rewrite tương đối để hỗ trợ cả document root và thư mục con.
 
 # ---------------------------------------------------------------------
 # BẢO MẬT: chặn truy cập trực tiếp file / thư mục không dành cho trình duyệt

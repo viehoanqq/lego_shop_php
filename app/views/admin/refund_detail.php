@@ -21,7 +21,7 @@ $session_error = get_flash_message('error');
             <strong style="font-size: 18px;">#RF-<?= $refund['id'] ?></strong>
             <span class="ui-badge <?= $st_cls ?>"><?= $st_lbl ?></span>
         </div>
-        <a href="/admin/refund" class="ui-btn">Quay lại</a>
+        <a href="admin/refund" class="ui-btn">Quay lại</a>
     </div>
 
     <div class="ui-split">
@@ -41,8 +41,8 @@ $session_error = get_flash_message('error');
                     <?php endif; ?>
                     <?php if (!empty($refund['evidence_image'])): ?>
                         <dt>Ảnh</dt>
-                        <dd><a href="/public/assets/images/<?= htmlspecialchars($refund['evidence_image']) ?>" target="_blank">
-                            <img src="/public/assets/images/<?= htmlspecialchars($refund['evidence_image']) ?>" alt="Ảnh minh chứng" style="max-width: 240px; max-height: 240px; border: 1px solid #e2e8f0; border-radius: 6px;">
+                        <dd><a href="public/assets/images/<?= htmlspecialchars($refund['evidence_image']) ?>" target="_blank">
+                            <img src="public/assets/images/<?= htmlspecialchars($refund['evidence_image']) ?>" alt="Ảnh minh chứng" style="max-width: 240px; max-height: 240px; border: 1px solid #e2e8f0; border-radius: 6px;">
                         </a></dd>
                     <?php endif; ?>
                     <?php if (!empty($refund['processed_at'])): ?>
@@ -58,7 +58,7 @@ $session_error = get_flash_message('error');
 
             <div class="ui-card">
                 <h3 class="ui-card-title">Đơn hàng
-                    <a href="/admin/order/detail/<?= $order['id'] ?>" class="ui-link">#DH-<?= $order['id'] ?></a>
+                    <a href="admin/order/detail/<?= $order['id'] ?>" class="ui-link">#DH-<?= $order['id'] ?></a>
                 </h3>
                 <dl class="ui-dl" style="margin-bottom: 12px;">
                     <dt>Trạng thái</dt>
@@ -127,7 +127,7 @@ $session_error = get_flash_message('error');
                 <?php if ($is_open): ?>
                     <details style="margin-top: 14px;" <?= $has_bank ? '' : 'open' ?>>
                         <summary class="ui-link" style="cursor: pointer;"><?= $has_bank ? 'Sửa tài khoản' : 'Nhập tài khoản' ?></summary>
-                        <form action="/admin/refund/updateBank/<?= $refund['id'] ?>" method="POST" style="margin-top: 10px;">
+                        <form action="admin/refund/updateBank/<?= $refund['id'] ?>" method="POST" style="margin-top: 10px;">
                             <div class="ui-field">
                                 <select name="bank_name" class="ui-input" required>
                                     <option value="">Chọn ngân hàng</option>
@@ -154,15 +154,15 @@ $session_error = get_flash_message('error');
                         </div>
 
                         <?php if ($refund['status'] === 'pending'): ?>
-                            <button type="submit" class="ui-btn ui-btn-block" formaction="/admin/refund/approve/<?= $refund['id'] ?>"
+                            <button type="submit" class="ui-btn ui-btn-block" formaction="admin/refund/approve/<?= $refund['id'] ?>"
                                     data-confirm="Duyệt yêu cầu này?">Duyệt</button>
                         <?php endif; ?>
 
-                        <button type="submit" class="ui-btn ui-btn-primary ui-btn-block" formaction="/admin/refund/complete/<?= $refund['id'] ?>" <?= $has_bank ? '' : 'disabled' ?>
+                        <button type="submit" class="ui-btn ui-btn-primary ui-btn-block" formaction="admin/refund/complete/<?= $refund['id'] ?>" <?= $has_bank ? '' : 'disabled' ?>
                                 data-confirm="Xác nhận đã chuyển <?= $fmt($refund['amount']) ?> cho khách?">Đã chuyển tiền</button>
 
                         <?php if ($refund['type'] === 'return'): ?>
-                            <button type="submit" class="ui-btn ui-btn-danger ui-btn-block" formaction="/admin/refund/reject/<?= $refund['id'] ?>"
+                            <button type="submit" class="ui-btn ui-btn-danger ui-btn-block" formaction="admin/refund/reject/<?= $refund['id'] ?>"
                                     onclick="if (document.getElementById('admin_note').value.trim().length < 5) { uiAlert('Vui lòng nhập lý do từ chối.'); return false; }" data-confirm="Từ chối yêu cầu này?">Từ chối</button>
                         <?php endif; ?>
                     </form>

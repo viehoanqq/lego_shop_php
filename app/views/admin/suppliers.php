@@ -112,7 +112,7 @@ if($session_msg || $session_error): ?>
 <?php if(!isset($is_form) || $is_form === false): ?>
     <div class="header">
         <div>
-            <form action="/admin/supplier" method="GET" class="search-form">
+            <form action="admin/supplier" method="GET" class="search-form">
                 <input type="text" name="keyword" class="form-control" placeholder="Tìm tên, SĐT, Email..." value="<?= htmlspecialchars($filters['keyword'] ?? '') ?>" style="width: 250px;">
                 <select name="status" class="form-control" onchange="this.form.submit()" style="width: 180px; cursor: pointer;">
                     <option value="all">Tất cả trạng thái</option>
@@ -123,7 +123,7 @@ if($session_msg || $session_error): ?>
                 <button type="submit" style="display:none;"></button>
             </form>
         </div>
-        <a href="/admin/supplier/add" class="btn-add"><i class="fa-solid fa-plus"></i> Thêm đối tác mới</a>
+        <a href="admin/supplier/add" class="btn-add"><i class="fa-solid fa-plus"></i> Thêm đối tác mới</a>
     </div>
 
     <div class="table-container">
@@ -164,17 +164,17 @@ if($session_msg || $session_error): ?>
                             </td>
                             <td style="text-align: center; white-space: nowrap;">
                                 <?php if($is_hidden): ?>
-                                    <a href="/admin/supplier/restore/<?= $s['id'] ?>" style="color: #38a169; text-decoration: none; font-weight: 600;" data-confirm="Bạn muốn khôi phục nhà cung cấp này?">
+                                    <a href="admin/supplier/restore/<?= $s['id'] ?>" style="color: #38a169; text-decoration: none; font-weight: 600;" data-confirm="Bạn muốn khôi phục nhà cung cấp này?">
                                         <i class="fa-solid fa-rotate-left"></i> Khôi phục
                                     </a>
                                 <?php else: ?>
-                                    <a href="/admin/supplier/edit/<?= $s['id'] ?>" style="color: #3182ce; margin-right: 12px; text-decoration: none; font-weight: 600;"><i class="fa-solid fa-pen"></i> Sửa</a>
+                                    <a href="admin/supplier/edit/<?= $s['id'] ?>" style="color: #3182ce; margin-right: 12px; text-decoration: none; font-weight: 600;"><i class="fa-solid fa-pen"></i> Sửa</a>
                                     
-                                    <a href="/admin/supplier/toggleStatus/<?= $s['id'] ?>" style="color: <?= $s['status'] == 'active' ? '#dd6b20' : '#38a169' ?>; margin-right: 12px; text-decoration: none; font-weight: 600;" data-confirm="Xác nhận <?= $s['status'] == 'active' ? 'KHÓA' : 'MỞ KHÓA' ?> đối tác này?">
+                                    <a href="admin/supplier/toggleStatus/<?= $s['id'] ?>" style="color: <?= $s['status'] == 'active' ? '#dd6b20' : '#38a169' ?>; margin-right: 12px; text-decoration: none; font-weight: 600;" data-confirm="Xác nhận <?= $s['status'] == 'active' ? 'KHÓA' : 'MỞ KHÓA' ?> đối tác này?">
                                         <i class="fa-solid <?= $s['status'] == 'active' ? 'fa-lock' : 'fa-lock-open' ?>"></i> <?= $s['status'] == 'active' ? 'Khóa' : 'Mở' ?>
                                     </a>
 
-                                    <a href="/admin/supplier/delete/<?= $s['id'] ?>" style="color: #e53e3e; text-decoration: none; font-weight: 600;" data-confirm="Bạn có chắc muốn xóa Nhà cung cấp này? Nếu đã có giao dịch, hệ thống sẽ chỉ ẩn đi để bảo lưu dữ liệu.">
+                                    <a href="admin/supplier/delete/<?= $s['id'] ?>" style="color: #e53e3e; text-decoration: none; font-weight: 600;" data-confirm="Bạn có chắc muốn xóa Nhà cung cấp này? Nếu đã có giao dịch, hệ thống sẽ chỉ ẩn đi để bảo lưu dữ liệu.">
                                         <i class="fa-solid fa-trash"></i> Xóa
                                     </a>
                                 <?php endif; ?>
@@ -190,13 +190,13 @@ if($session_msg || $session_error): ?>
 
     <?php if (isset($totalPages) && $totalPages > 1): ?>
         <div class="pagination">
-            <a href="?keyword=<?= urlencode($filters['keyword']) ?>&status=<?= $filters['status'] ?>&page=<?= $currentPage - 1 ?>" 
+            <a href="<?= htmlspecialchars(app_current_path(), ENT_QUOTES, 'UTF-8') ?>?keyword=<?= urlencode($filters['keyword']) ?>&status=<?= $filters['status'] ?>&page=<?= $currentPage - 1 ?>"
                class="page-link <?= ($currentPage <= 1) ? 'disabled' : '' ?>"><i class="fa-solid fa-chevron-left"></i></a>
             <?php for ($i = 1; $i <= $totalPages; $i++): ?>
-                <a href="?keyword=<?= urlencode($filters['keyword']) ?>&status=<?= $filters['status'] ?>&page=<?= $i ?>" 
+                <a href="<?= htmlspecialchars(app_current_path(), ENT_QUOTES, 'UTF-8') ?>?keyword=<?= urlencode($filters['keyword']) ?>&status=<?= $filters['status'] ?>&page=<?= $i ?>"
                    class="page-link <?= ($currentPage == $i) ? 'active' : '' ?>"><?= $i ?></a>
             <?php endfor; ?>
-            <a href="?keyword=<?= urlencode($filters['keyword']) ?>&status=<?= $filters['status'] ?>&page=<?= $currentPage + 1 ?>" 
+            <a href="<?= htmlspecialchars(app_current_path(), ENT_QUOTES, 'UTF-8') ?>?keyword=<?= urlencode($filters['keyword']) ?>&status=<?= $filters['status'] ?>&page=<?= $currentPage + 1 ?>"
                class="page-link <?= ($currentPage >= $totalPages) ? 'disabled' : '' ?>"><i class="fa-solid fa-chevron-right"></i></a>
         </div>
     <?php endif; ?>
@@ -208,7 +208,7 @@ if($session_msg || $session_error): ?>
             <?= isset($supplier) ? 'Chỉnh sửa Đối tác: <span style="color: #38a169;">' . htmlspecialchars($supplier['name']) . '</span>' : 'Thêm Nhà cung cấp mới' ?>
         </h3>
         
-        <form id="supplierForm" action="<?= isset($supplier) ? '/admin/supplier/update/'.$supplier['id'] : '/admin/supplier/store' ?>" method="POST" style="margin-top: 20px;">
+        <form id="supplierForm" action="<?= isset($supplier) ? app_url('admin/supplier/update/'.$supplier['id']) : app_url('admin/supplier/store') ?>" method="POST" style="margin-top: 20px;">
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
                 <div class="form-group">
                     <label>Tên nhà cung cấp / Công ty <span style="color:red">*</span></label>
@@ -236,7 +236,7 @@ if($session_msg || $session_error): ?>
 
             <div style="margin-top: 25px; padding-top: 15px; border-top: 1px solid #f1f5f9; display: flex; gap: 10px;">
                 <button type="submit" class="btn-submit"><i class="fa-solid fa-floppy-disk"></i> Lưu thông tin</button>
-                <a href="/admin/supplier" style="padding: 10px 20px; color: #475569; text-decoration: none; font-weight: 600; background: #edf2f7; border-radius: 8px;">Hủy bỏ</a>
+                <a href="admin/supplier" style="padding: 10px 20px; color: #475569; text-decoration: none; font-weight: 600; background: #edf2f7; border-radius: 8px;">Hủy bỏ</a>
             </div>
         </form>
     </div>

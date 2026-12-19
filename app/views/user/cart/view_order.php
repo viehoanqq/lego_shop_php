@@ -89,7 +89,7 @@
                         ?>
                         <strong><?= $pl ?></strong>
                         <?php if ($order['payment_method'] === 'vietqr' && $order['payment_status'] === 'unpaid' && $order['status'] === 'pending'): ?>
-                            - <a href="/checkout/payment?order_id=<?= (int)$order['id'] ?>" style="color:#a4161a; font-weight:700;">Thanh toán ngay</a>
+                            - <a href="checkout/payment?order_id=<?= (int)$order['id'] ?>" style="color:#a4161a; font-weight:700;">Thanh toán ngay</a>
                         <?php endif; ?>
                     </p>
                     <?php if (!empty($order['paid_at'])): ?>
@@ -115,7 +115,7 @@
                             <tr>
                                 <td>
                                     <div class="item-product">
-                                        <img src="/public/assets/images/<?= htmlspecialchars($item['image_url']) ?>" alt="IMG">
+                                        <img src="public/assets/images/<?= htmlspecialchars($item['image_url']) ?>" alt="IMG">
                                         <span class="item-name"><?= htmlspecialchars($item['name']) ?></span>
                                     </div>
                                 </td>
@@ -163,8 +163,8 @@
             <?php endif; ?>
 
             <div class="btn-wrap">
-                                <a href="/home" class="btn-continue"><i class="fa-solid fa-shopping-bag"></i> Tiếp tục mua sắm</a>
-                <a href="/profile/orders" class="btn-continue"><i class="fa-solid fa-shopping-cart"></i> Danh sách đơn hàng</a>
+                                <a href="home" class="btn-continue"><i class="fa-solid fa-shopping-bag"></i> Tiếp tục mua sắm</a>
+                <a href="profile/orders" class="btn-continue"><i class="fa-solid fa-shopping-cart"></i> Danh sách đơn hàng</a>
             </div>
         </div>
     </div>
