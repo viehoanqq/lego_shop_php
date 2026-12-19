@@ -18,18 +18,18 @@ Không cần Composer hoặc Node.js.
 
 ## 2. Cài đặt và chạy trên máy local
 
-Ứng dụng tự nhận diện thư mục cài đặt, nên có thể chạy trực tiếp trong thư mục con của XAMPP mà không cần VirtualHost.
+**Địa chỉ XAMPP chuẩn của dự án là `http://localhost/lego_shop_php/`.** Không dùng `http://lego.local/`, không cần sửa file `hosts` hoặc tạo VirtualHost. Apache chỉ cần chạy theo cấu hình mặc định của XAMPP.
 
 ### Bước 1: Đặt mã nguồn
 
-Clone vào thư mục dễ quản lý, ví dụ:
+Đặt mã nguồn trong `C:\xampp\htdocs\lego_shop_php`. Cách đơn giản nhất là clone trực tiếp vào `htdocs`:
 
 ```powershell
 cd C:\xampp\htdocs
 git clone https://github.com/viehoanqq/lego_shop_php.git
 ```
 
-Nếu mã nguồn ở `C:\xampp\htdocs\lego_shop_php`, mở <http://localhost/lego_shop_php/>. Nếu đặt trong thư mục khác bên dưới `htdocs`, thay `lego_shop_php` trong URL bằng tên thư mục đó.
+Nếu mã nguồn đã nằm ở thư mục khác, hãy đặt thư mục dự án hoặc một junction trỏ tới dự án tại `C:\xampp\htdocs\lego_shop_php`. Không cần thay đổi cấu hình Apache.
 
 ### Bước 2: Bật Apache và MySQL
 
@@ -72,7 +72,14 @@ Không đưa `.env` hoặc thông tin đăng nhập thật lên Git.
 - Đăng nhập quản trị: <http://localhost/lego_shop_php/admin/login>
 - phpMyAdmin: <http://localhost/phpmyadmin>
 
-Tài khoản quản trị trong dữ liệu mẫu: `admin` / `123456`. Đổi mật khẩu này trước khi triển khai thật. Khách hàng có thể tự đăng ký tại `/account/register`.
+Thông tin đăng nhập quản trị mặc định sau khi import dữ liệu mẫu:
+
+- Tên đăng nhập: `admin`
+- Mật khẩu: `123456`
+
+Đổi mật khẩu này trước khi triển khai thật. Khách hàng có thể tự đăng ký tại `/account/register`.
+
+> Đường dẫn `http://localhost/` trỏ tới thư mục gốc `C:\xampp\htdocs`; dự án này nằm trong thư mục `lego_shop_php`, nên hãy mở `http://localhost/lego_shop_php/`.
 
 ## 3. Một số đường dẫn
 
@@ -133,6 +140,7 @@ lego_shop.sql           Schema và dữ liệu mẫu
 
 ## 7. Triển khai server thật
 
+- Phần này chỉ dành cho máy chủ triển khai; không cần làm theo để chạy local bằng XAMPP.
 - Ứng dụng hỗ trợ cả document root và thư mục con; khi triển khai, giữ nguyên `.htaccess` và kiểm tra URL base sau proxy/reverse proxy.
 - Dùng HTTPS, `APP_ENV=production`, `APP_DEBUG=false` và tài khoản database riêng; không dùng `root`.
 - Tạo webhook key mới, cấu hình đúng key ở SePay/Casso và giữ bí mật file `.env`.
